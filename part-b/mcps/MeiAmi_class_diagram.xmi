@@ -11,31 +11,52 @@
       <ownedAttribute xmi:id="WorkOrder_workOrderNumber" name="workOrderNumber" visibility="public" type="String"/>
       <ownedAttribute xmi:id="WorkOrder_strainName" name="strainName" visibility="public" type="String"/>
       <ownedAttribute xmi:id="WorkOrder_plannedQuantity" name="plannedQuantity" visibility="public" type="Integer"/>
-      <ownedAttribute xmi:id="WorkOrder_location" name="location" visibility="public" type="String"/>
+      <ownedAttribute xmi:id="WorkOrder_location" name="location" visibility="public" type="String">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="WorkOrder_location_l" value="0"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="WorkOrder_location_u" value="1"/>
+      </ownedAttribute>
     </packagedElement>
     <packagedElement xmi:type="uml:Class" xmi:id="PlantType" name="PlantType">
       <ownedAttribute xmi:id="PlantType_name" name="name" visibility="public" type="String"/>
     </packagedElement>
     <packagedElement xmi:type="uml:Class" xmi:id="Worker" name="Worker">
       <ownedAttribute xmi:id="Worker_deviceId" name="deviceId" visibility="public" type="String"/>
-      <ownedAttribute xmi:id="Worker_workerName" name="workerName" visibility="public" type="String"/>
+      <ownedAttribute xmi:id="Worker_workerName" name="workerName" visibility="public" type="String">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="Worker_workerName_l" value="0"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="Worker_workerName_u" value="1"/>
+      </ownedAttribute>
     </packagedElement>
     <packagedElement xmi:type="uml:Class" xmi:id="ProductionReport" name="ProductionReport">
       <ownedAttribute xmi:id="ProductionReport_reportId" name="reportId" visibility="public" type="String"/>
       <ownedAttribute xmi:id="ProductionReport_stage" name="stage" visibility="public" type="ProductionStage"/>
       <ownedAttribute xmi:id="ProductionReport_reportDate" name="reportDate" visibility="public" type="Date"/>
-      <ownedAttribute xmi:id="ProductionReport_startTime" name="startTime" visibility="public" type="Time"/>
-      <ownedAttribute xmi:id="ProductionReport_endTime" name="endTime" visibility="public" type="Time"/>
+      <ownedAttribute xmi:id="ProductionReport_startTime" name="startTime" visibility="public" type="Time">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="ProductionReport_startTime_l" value="0"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="ProductionReport_startTime_u" value="1"/>
+      </ownedAttribute>
+      <ownedAttribute xmi:id="ProductionReport_endTime" name="endTime" visibility="public" type="Time">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="ProductionReport_endTime_l" value="0"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="ProductionReport_endTime_u" value="1"/>
+      </ownedAttribute>
       <ownedAttribute xmi:id="ProductionReport_goodQuantity" name="goodQuantity" visibility="public" type="Integer"/>
       <ownedAttribute xmi:id="ProductionReport_defectQuantity" name="defectQuantity" visibility="public" type="Integer"/>
-      <ownedAttribute xmi:id="ProductionReport_defectReason" name="defectReason" visibility="public" type="String"/>
+      <ownedAttribute xmi:id="ProductionReport_defectReason" name="defectReason" visibility="public" type="String">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="ProductionReport_defectReason_l" value="0"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="ProductionReport_defectReason_u" value="1"/>
+      </ownedAttribute>
     </packagedElement>
     <packagedElement xmi:type="uml:Class" xmi:id="ReportVersion" name="ReportVersion">
       <ownedAttribute xmi:id="ReportVersion_versionNumber" name="versionNumber" visibility="public" type="Integer"/>
       <ownedAttribute xmi:id="ReportVersion_stage" name="stage" visibility="public" type="ProductionStage"/>
       <ownedAttribute xmi:id="ReportVersion_reportDate" name="reportDate" visibility="public" type="Date"/>
-      <ownedAttribute xmi:id="ReportVersion_startTime" name="startTime" visibility="public" type="Time"/>
-      <ownedAttribute xmi:id="ReportVersion_endTime" name="endTime" visibility="public" type="Time"/>
+      <ownedAttribute xmi:id="ReportVersion_startTime" name="startTime" visibility="public" type="Time">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="ReportVersion_startTime_l" value="0"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="ReportVersion_startTime_u" value="1"/>
+      </ownedAttribute>
+      <ownedAttribute xmi:id="ReportVersion_endTime" name="endTime" visibility="public" type="Time">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="ReportVersion_endTime_l" value="0"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="ReportVersion_endTime_u" value="1"/>
+      </ownedAttribute>
       <ownedAttribute xmi:id="ReportVersion_goodQuantity" name="goodQuantity" visibility="public" type="Integer"/>
       <ownedAttribute xmi:id="ReportVersion_defectQuantity" name="defectQuantity" visibility="public" type="Integer"/>
     </packagedElement>
@@ -45,15 +66,27 @@
       <ownedAttribute xmi:id="ImportFile_correctedRowsCount" name="correctedRowsCount" visibility="public" type="Integer"/>
       <ownedAttribute xmi:id="ImportFile_identicalRowsCount" name="identicalRowsCount" visibility="public" type="Integer"/>
       <ownedAttribute xmi:id="ImportFile_rejectedRowsCount" name="rejectedRowsCount" visibility="public" type="Integer"/>
-      <ownedAttribute xmi:id="ImportFile_errorDetails" name="errorDetails" visibility="public" type="String"/>
+      <ownedAttribute xmi:id="ImportFile_errorDetails" name="errorDetails" visibility="public" type="String">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="ImportFile_errorDetails_l" value="0"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="ImportFile_errorDetails_u" value="1"/>
+      </ownedAttribute>
       <ownedAttribute xmi:id="ImportFile_status" name="status" visibility="public" type="ImportStatus"/>
     </packagedElement>
     <packagedElement xmi:type="uml:Class" xmi:id="Threshold" name="Threshold">
       <ownedAttribute xmi:id="Threshold_checkType" name="checkType" visibility="public" type="CheckType"/>
-      <ownedAttribute xmi:id="Threshold_thresholdValue" name="thresholdValue" visibility="public" type="Decimal"/>
-      <ownedAttribute xmi:id="Threshold_stage" name="stage" visibility="public" type="ProductionStage"/>
+      <ownedAttribute xmi:id="Threshold_thresholdValue" name="thresholdValue" visibility="public" type="Decimal">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="Threshold_thresholdValue_l" value="0"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="Threshold_thresholdValue_u" value="1"/>
+      </ownedAttribute>
+      <ownedAttribute xmi:id="Threshold_stage" name="stage" visibility="public" type="ProductionStage">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="Threshold_stage_l" value="0"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="Threshold_stage_u" value="1"/>
+      </ownedAttribute>
       <ownedAttribute xmi:id="Threshold_effectiveFrom" name="effectiveFrom" visibility="public" type="DateTime"/>
-      <ownedAttribute xmi:id="Threshold_note" name="note" visibility="public" type="String"/>
+      <ownedAttribute xmi:id="Threshold_note" name="note" visibility="public" type="String">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="Threshold_note_l" value="0"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="Threshold_note_u" value="1"/>
+      </ownedAttribute>
       <ownedAttribute xmi:id="Threshold_status" name="status" visibility="public" type="ActiveStatus"/>
     </packagedElement>
     <packagedElement xmi:type="uml:Class" xmi:id="CheckRun" name="CheckRun">
@@ -66,8 +99,14 @@
       <ownedAttribute xmi:id="Exception_gapDescription" name="gapDescription" visibility="public" type="String"/>
       <ownedAttribute xmi:id="Exception_detectedAt" name="detectedAt" visibility="public" type="DateTime"/>
       <ownedAttribute xmi:id="Exception_status" name="status" visibility="public" type="ExceptionStatus"/>
-      <ownedAttribute xmi:id="Exception_negligibleReason" name="negligibleReason" visibility="public" type="String"/>
-      <ownedAttribute xmi:id="Exception_closedAt" name="closedAt" visibility="public" type="DateTime"/>
+      <ownedAttribute xmi:id="Exception_negligibleReason" name="negligibleReason" visibility="public" type="String">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="Exception_negligibleReason_l" value="0"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="Exception_negligibleReason_u" value="1"/>
+      </ownedAttribute>
+      <ownedAttribute xmi:id="Exception_closedAt" name="closedAt" visibility="public" type="DateTime">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="Exception_closedAt_l" value="0"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="Exception_closedAt_u" value="1"/>
+      </ownedAttribute>
     </packagedElement>
     <packagedElement xmi:type="uml:Class" xmi:id="User" name="User">
       <ownedAttribute xmi:id="User_fullName" name="fullName" visibility="public" type="String"/>

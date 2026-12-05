@@ -20,10 +20,10 @@ const CLASSES=[
    "workOrderNumber : String {unique}",
    "strainName : String",
    "plannedQuantity : Integer {> 0}",
-   "location : String"
+   "location : String [0..1]"
   ],
   "ops": [],
-  "x": 435,
+  "x": 468,
   "y": 80
  },
  {
@@ -49,10 +49,10 @@ const CLASSES=[
   "isAbstract": false,
   "attrs": [
    "deviceId : String {unique}",
-   "workerName : String"
+   "workerName : String [0..1]"
   ],
   "ops": [],
-  "x": 1183,
+  "x": 1216,
   "y": 322
  },
  {
@@ -66,14 +66,14 @@ const CLASSES=[
    "reportId : String {unique}",
    "stage : ProductionStage",
    "reportDate : Date",
-   "startTime : Time",
-   "endTime : Time",
+   "startTime : Time [0..1]",
+   "endTime : Time [0..1]",
    "goodQuantity : Integer {>= 0}",
    "defectQuantity : Integer {>= 0}",
-   "defectReason : String"
+   "defectReason : String [0..1]"
   ],
   "ops": [],
-  "x": 825,
+  "x": 858,
   "y": 80
  },
  {
@@ -87,13 +87,13 @@ const CLASSES=[
    "versionNumber : Integer {>= 1}",
    "stage : ProductionStage",
    "reportDate : Date",
-   "startTime : Time",
-   "endTime : Time",
+   "startTime : Time [0..1]",
+   "endTime : Time [0..1]",
    "goodQuantity : Integer",
    "defectQuantity : Integer"
   ],
   "ops": [],
-  "x": 825,
+  "x": 858,
   "y": 322
  },
  {
@@ -109,11 +109,11 @@ const CLASSES=[
    "correctedRowsCount : Integer {>= 0}",
    "identicalRowsCount : Integer {>= 0}",
    "rejectedRowsCount : Integer {>= 0}",
-   "errorDetails : String",
+   "errorDetails : String [0..1]",
    "status : ImportStatus"
   ],
   "ops": [],
-  "x": 1183,
+  "x": 1216,
   "y": 80
  },
  {
@@ -125,10 +125,10 @@ const CLASSES=[
   "isAbstract": false,
   "attrs": [
    "checkType : CheckType",
-   "thresholdValue : Decimal",
-   "stage : ProductionStage",
+   "thresholdValue : Decimal [0..1]",
+   "stage : ProductionStage [0..1]",
    "effectiveFrom : DateTime",
-   "note : String",
+   "note : String [0..1]",
    "status : ActiveStatus"
   ],
   "ops": [],
@@ -149,7 +149,7 @@ const CLASSES=[
    "checkedReportsCount : Integer {>= 0}"
   ],
   "ops": [],
-  "x": 435,
+  "x": 468,
   "y": 550
  },
  {
@@ -163,11 +163,11 @@ const CLASSES=[
    "gapDescription : String",
    "detectedAt : DateTime",
    "status : ExceptionStatus",
-   "negligibleReason : String",
-   "closedAt : DateTime"
+   "negligibleReason : String [0..1]",
+   "closedAt : DateTime [0..1]"
   ],
   "ops": [],
-  "x": 435,
+  "x": 468,
   "y": 322
  },
  {
@@ -202,7 +202,7 @@ const CLASSES=[
    "MaxDuration"
   ],
   "ops": [],
-  "x": 1183,
+  "x": 1216,
   "y": 734
  },
  {
@@ -218,7 +218,7 @@ const CLASSES=[
    "Negligible"
   ],
   "ops": [],
-  "x": 825,
+  "x": 858,
   "y": 734
  },
  {
@@ -233,7 +233,7 @@ const CLASSES=[
    "Failed"
   ],
   "ops": [],
-  "x": 1183,
+  "x": 1216,
   "y": 550
  },
  {
@@ -248,7 +248,7 @@ const CLASSES=[
    "Inactive"
   ],
   "ops": [],
-  "x": 435,
+  "x": 468,
   "y": 734
  },
  {
@@ -283,12 +283,12 @@ const CLASSES=[
    "ReadyForSale"
   ],
   "ops": [],
-  "x": 825,
+  "x": 858,
   "y": 550
  }
 ];
-const RELS=[{"type":"assoc","from":"ProductionReport","to":"WorkOrder","fromMult":"1..*","toMult":"1","fromRole":null,"toRole":null,"label":null,"points":[[825,125],[666,125]]},{"type":"assoc","from":"WorkOrder","to":"PlantType","fromMult":"1..*","toMult":"1","fromRole":null,"toRole":null,"label":null,"points":[[435,107],[269,107]]},{"type":"comp","from":"ProductionReport","to":"ReportVersion","fromMult":"1","toMult":"0..*","fromRole":null,"toRole":null,"label":null,"points":[[885,232],[885,322]]},{"type":"assoc","from":"ProductionReport","to":"ImportFile","fromMult":"0..*","toMult":"1","fromRole":null,"toRole":"firstImport","label":null,"points":[[1043,130],[1183,130]]},{"type":"assoc","from":"ProductionReport","to":"ImportFile","fromMult":"0..*","toMult":"1","fromRole":null,"toRole":"lastImport","label":null,"points":[[1043,158],[1183,158]]},{"type":"assoc","from":"ReportVersion","to":"ImportFile","fromMult":"0..*","toMult":"1","fromRole":null,"toRole":null,"label":null,"points":[[1036,352],[1138,352],[1138,192],[1183,192]]},{"type":"assoc","from":"ReportVersion","to":"Worker","fromMult":"0..*","toMult":"1","fromRole":null,"toRole":null,"label":null,"points":[[1036,372],[1183,372]]},{"type":"assoc","from":"ProductionReport","to":"Worker","fromMult":"1..*","toMult":"1","fromRole":null,"toRole":null,"label":null,"points":[[1043,218],[1088,218],[1088,342],[1183,342]]},{"type":"assoc","from":"Exception","to":"ProductionReport","fromMult":"0..*","toMult":"1","fromRole":null,"toRole":null,"label":null,"points":[[614,352],[755,352],[755,190],[825,190]]},{"type":"assoc","from":"Exception","to":"Threshold","fromMult":"0..*","toMult":"1","fromRole":null,"toRole":null,"label":null,"points":[[435,352],[282,352]]},{"type":"assoc","from":"Threshold","to":"PlantType","fromMult":"0..*","toMult":"0..1","fromRole":null,"toRole":null,"label":null,"points":[[155,322],[155,134]]},{"type":"assoc","from":"Threshold","to":"User","fromMult":"0..*","toMult":"1","fromRole":null,"toRole":"updatedBy","label":null,"points":[[155,446],[155,550]]},{"type":"assoc","from":"Exception","to":"CheckRun","fromMult":"0..*","toMult":"1","fromRole":null,"toRole":"detectedIn","label":null,"points":[[490,432],[490,550]]},{"type":"assoc","from":"Exception","to":"CheckRun","fromMult":"0..*","toMult":"0..1","fromRole":null,"toRole":"closedIn","label":null,"points":[[550,432],[550,550]]},{"type":"assoc","from":"Exception","to":"User","fromMult":"0..*","toMult":"0..1","fromRole":null,"toRole":"markedBy","label":null,"points":[[435,407],[365,407],[365,575],[295,575]]},{"type":"assoc","from":"CheckRun","to":"User","fromMult":"0..*","toMult":"1","fromRole":null,"toRole":"runBy","label":null,"points":[[435,615],[295,615]]},{"type":"assoc","from":"ImportFile","to":"User","fromMult":"0..*","toMult":"1","fromRole":null,"toRole":"importedBy","label":null,"points":[[1243,80],[1243,35],[50,35],[50,645],[110,645]]}];
-const NOTES=["Notes (optional attributes and conditions that the notation cannot express):","ProductionReport: startTime, endTime, defectReason are optional.   ReportVersion: startTime, endTime are optional.","Worker: workerName optional.   ImportFile: errorDetails optional.   Exception: negligibleReason (required when status = Negligible), closedAt optional.","Threshold: thresholdValue required for QuantityGap and MaxDuration; stage empty = all stages.   CheckRun: fromDate <= toDate."];
+const RELS=[{"type":"assoc","from":"ProductionReport","to":"WorkOrder","fromMult":"1..*","toMult":"1","fromRole":null,"toRole":null,"label":null,"points":[[858,125],[699,125]]},{"type":"assoc","from":"WorkOrder","to":"PlantType","fromMult":"1..*","toMult":"1","fromRole":null,"toRole":null,"label":null,"points":[[468,107],[269,107]]},{"type":"comp","from":"ProductionReport","to":"ReportVersion","fromMult":"1","toMult":"0..*","fromRole":null,"toRole":null,"label":null,"points":[[918,232],[918,322]]},{"type":"assoc","from":"ProductionReport","to":"ImportFile","fromMult":"0..*","toMult":"1","fromRole":null,"toRole":"firstImport","label":null,"points":[[1076,130],[1216,130]]},{"type":"assoc","from":"ProductionReport","to":"ImportFile","fromMult":"0..*","toMult":"1","fromRole":null,"toRole":"lastImport","label":null,"points":[[1076,158],[1216,158]]},{"type":"assoc","from":"ReportVersion","to":"ImportFile","fromMult":"0..*","toMult":"1","fromRole":null,"toRole":null,"label":null,"points":[[1069,352],[1171,352],[1171,192],[1216,192]]},{"type":"assoc","from":"ReportVersion","to":"Worker","fromMult":"0..*","toMult":"1","fromRole":null,"toRole":null,"label":null,"points":[[1069,372],[1216,372]]},{"type":"assoc","from":"ProductionReport","to":"Worker","fromMult":"1..*","toMult":"1","fromRole":null,"toRole":null,"label":null,"points":[[1076,218],[1121,218],[1121,342],[1216,342]]},{"type":"assoc","from":"Exception","to":"ProductionReport","fromMult":"0..*","toMult":"1","fromRole":null,"toRole":null,"label":null,"points":[[692,352],[788,352],[788,190],[858,190]]},{"type":"assoc","from":"Exception","to":"Threshold","fromMult":"0..*","toMult":"1","fromRole":null,"toRole":null,"label":null,"points":[[468,352],[328,352]]},{"type":"assoc","from":"Threshold","to":"PlantType","fromMult":"0..*","toMult":"0..1","fromRole":null,"toRole":null,"label":null,"points":[[155,322],[155,134]]},{"type":"assoc","from":"Threshold","to":"User","fromMult":"0..*","toMult":"1","fromRole":null,"toRole":"updatedBy","label":null,"points":[[155,446],[155,550]]},{"type":"assoc","from":"Exception","to":"CheckRun","fromMult":"0..*","toMult":"1","fromRole":null,"toRole":"detectedIn","label":null,"points":[[523,432],[523,550]]},{"type":"assoc","from":"Exception","to":"CheckRun","fromMult":"0..*","toMult":"0..1","fromRole":null,"toRole":"closedIn","label":null,"points":[[583,432],[583,550]]},{"type":"assoc","from":"Exception","to":"User","fromMult":"0..*","toMult":"0..1","fromRole":null,"toRole":"markedBy","label":null,"points":[[468,407],[398,407],[398,575],[295,575]]},{"type":"assoc","from":"CheckRun","to":"User","fromMult":"0..*","toMult":"1","fromRole":null,"toRole":"runBy","label":null,"points":[[468,615],[295,615]]},{"type":"assoc","from":"ImportFile","to":"User","fromMult":"0..*","toMult":"1","fromRole":null,"toRole":"importedBy","label":null,"points":[[1276,80],[1276,35],[50,35],[50,645],[110,645]]}];
+const NOTES=["Notes: an attribute written without [0..1] is mandatory; [0..1] marks an optional attribute.","Exception: negligibleReason is required when status = Negligible.   Threshold: thresholdValue is required for QuantityGap and MaxDuration; stage empty = all stages.","CheckRun: fromDate <= toDate."];
 // ── Constants ─────────────────────────────────────────────────────────────
 const HDR_H = 28, PAD = 6, LINE_H = 14, DIV_H = 1;
 const FM = 'font-family="IBM Plex Mono, monospace"';
@@ -473,7 +473,7 @@ function render() {
 }
 
 
-function parseAttr(s){const m=s.match(/^(\w+)\s*(?::\s*([^{]+?))?\s*(?:\{(.*)\})?$/);return {visibility:'+',name:m[1],type:(m[2]||'').trim(),defaultValue:null,constraint:m[3]||null};}
+function parseAttr(s){const m=s.match(/^(\w+)\s*(?::\s*([^{]+?))?\s*(?:\{(.*)\})?$/);let t=(m[2]||'').trim();const opt=/\[0\.\.1\]/.test(t);t=t.replace(/\s*\[0\.\.1\]/,'');return {visibility:'+',name:m[1],type:t,optional:opt,defaultValue:null,constraint:m[3]||null};}
 const diagramModel={kind:'class',title:'Mei Ami Nurseries - Class Diagram',parts:[{id:'part-1',label:'Domain model',splitRationale:'',
  elements:CLASSES.map(c=>({kind:'class',id:c.id,name:c.name,isAbstract:false,stereotype:c.isEnum?'enumeration':null,attributes:c.attrs.map(parseAttr),operations:[],x:c.x,y:c.y,w:boxW(c),h:boxH(c)})),
  relationships:RELS.map((r,i)=>({kind:'association',id:'rel'+(i+1),from:r.from,to:r.to,multFrom:r.fromMult,multTo:r.toMult,roleFrom:r.fromRole,roleTo:r.toRole,directed:false,aggregation:false,composition:r.type==='comp'}))}]};
@@ -493,7 +493,8 @@ function xmiBody(elements,rels){
       for(const a of el.attributes)lines.push('      <ownedLiteral xmi:id="'+el.id+'_'+a.name+'" name="'+xmlEscape(a.name)+'"/>');
       lines.push('    </packagedElement>');continue;}
     lines.push('    <packagedElement xmi:type="uml:Class" xmi:id="'+el.id+'" name="'+xmlEscape(el.name)+'">');
-    for(const a of el.attributes)lines.push('      <ownedAttribute xmi:id="'+el.id+'_'+a.name+'" name="'+xmlEscape(a.name)+'" visibility="'+vis(a.visibility)+'"'+(a.type?' type="'+xmlEscape(a.type)+'"':'')+'/>');
+    for(const a of el.attributes){lines.push('      <ownedAttribute xmi:id="'+el.id+'_'+a.name+'" name="'+xmlEscape(a.name)+'" visibility="'+vis(a.visibility)+'"'+(a.type?' type="'+xmlEscape(a.type)+'"':'')+(a.optional?'>':'/>'));
+      if(a.optional){const b=el.id+'_'+a.name;lines.push('        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="'+b+'_l" value="0"/>');lines.push('        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="'+b+'_u" value="1"/>');lines.push('      </ownedAttribute>');}}
     lines.push('    </packagedElement>');
   }
   const upper=m=>m==='0..*'||m==='1..*'?'*':(m||'1').split('..').pop();
