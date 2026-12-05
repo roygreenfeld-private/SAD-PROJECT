@@ -1,0 +1,7 @@
+# AI Usage Log - Part B
+
+| Date | Tool | Purpose | How the output was used | Reviewed by |
+|------|------|---------|-------------------------|-------------|
+| 2026-12-05 | Claude + sad-mcp course materials (lecture 6-7, course book chapter 5) | Review the Part B guidelines; decide with Nitzan, class by class and field by field, which Part A entities become classes or enums, which fields are computed, identifiers, references or duplicates; record every decision with its reason and course source | Saved as `part-b/work-process-docs/decisions-log.md` (also kept as a doc in the claude.ai project); basis for the class diagram | [TBD] |
+| 2026-12-05 | Claude + sad-mcp (uml_class_diagram) + headless Chrome for visual checks | Build the class diagram (10 classes, 6 enums, 17 relations) in the course notation, check it visually, fix the exported .xmi so every attribute has a type, and render a high-resolution image | `part-b/mcps/MeiAmi_class_diagram.html`, `part-b/mcps/MeiAmi_class_diagram.xmi`, `part-b/images/class-diagram.png`; relations and enums still need the team's approval (see `open-items.md`) | [TBD] |
+| 2026-12-05 | Claude | Draft sections 7.2 (scope, entities not represented) and 7.3 (the diagram and reading conventions); list open items and the checker's likely deductions | `part-b/documents/section-7-2-7-3-draft.md` and `part-b/work-process-docs/open-items.md`; to be pasted into the Part B document after the team's review | [TBD] |

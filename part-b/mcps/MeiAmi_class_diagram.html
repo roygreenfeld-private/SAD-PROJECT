@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>Mei Ami Nurseries - Class Diagram</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#f1f5f9;font-family:'IBM Plex Mono',monospace}svg{display:block}
+.title{padding:8px 12px;font-size:13px;font-weight:700;color:#1e293b}
+.vp-export-btn{position:fixed;bottom:20px;right:20px;z-index:1000;background:#1e40af;color:#fff;border:none;border-radius:6px;padding:8px 16px;font-size:13px;cursor:pointer;font-family:'IBM Plex Mono',monospace}.vp-export-btn:hover{background:#1e3a8a}</style></head>
+<body><div class="title">Mei Ami Nurseries - Production Reporting System - Class Diagram</div>
+<svg id="diagram-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+<button class="vp-export-btn" onclick="exportXMI()">Download .xmi (Visual Paradigm)</button>
+<script>
+const CLASSES=[
+ {
+  "id": "WorkOrder",
+  "name": "WorkOrder",
+  "stereotype": null,
+  "isEnum": false,
+  "isExternal": false,
+  "isAbstract": false,
+  "attrs": [
+   "workOrderNumber : String {unique}",
+   "strainName : String",
+   "plannedQuantity : Integer {> 0}",
+   "location : String"
+  ],
+  "ops": [],
+  "x": 435,
+  "y": 80
+ },
+ {
+  "id": "PlantType",
+  "name": "PlantType",
+  "stereotype": null,
+  "isEnum": false,
+  "isExternal": false,
+  "isAbstract": false,
+  "attrs": [
+   "name : String {unique}"
+  ],
+  "ops": [],
+  "x": 110,
+  "y": 80
+ },
+ {
+  "id": "Worker",
+  "name": "Worker",
+  "stereotype": null,
+  "isEnum": false,
+  "isExternal": false,
+  "isAbstract": false,
+  "attrs": [
+   "deviceId : String {unique}",
+   "workerName : String"
+  ],
+  "ops": [],
+  "x": 1183,
+  "y": 322
+ },
+ {
+  "id": "ProductionReport",
+  "name": "ProductionReport",
+  "stereotype": null,
+  "isEnum": false,
+  "isExternal": false,
+  "isAbstract": false,
+  "attrs": [
+   "reportId : String {unique}",
+   "stage : ProductionStage",
+   "reportDate : Date",
+   "startTime : Time",
+   "endTime : Time",
+   "goodQuantity : Integer {>= 0}",
+   "defectQuantity : Integer {>= 0}",
+   "defectReason : String"
+  ],
+  "ops": [],
+  "x": 825,
+  "y": 80
+ },
+ {
+  "id": "ReportVersion",
+  "name": "ReportVersion",
+  "stereotype": null,
+  "isEnum": false,
+  "isExternal": false,
+  "isAbstract": false,
+  "attrs": [
+   "versionNumber : Integer {>= 1}",
+   "stage : ProductionStage",
+   "reportDate : Date",
+   "startTime : Time",
+   "endTime : Time",
+   "goodQuantity : Integer",
+   "defectQuantity : Integer"
+  ],
+  "ops": [],
+  "x": 825,
+  "y": 322
+ },
+ {
+  "id": "ImportFile",
+  "name": "ImportFile",
+  "stereotype": null,
+  "isEnum": false,
+  "isExternal": false,
+  "isAbstract": false,
+  "attrs": [
+   "fileName : String",
+   "importedAt : DateTime",
+   "correctedRowsCount : Integer {>= 0}",
+   "identicalRowsCount : Integer {>= 0}",
+   "rejectedRowsCount : Integer {>= 0}",
+   "errorDetails : String",
+   "status : ImportStatus"
+  ],
+  "ops": [],
+  "x": 1183,
+  "y": 80
+ },
+ {
+  "id": "Threshold",
+  "name": "Threshold",
+  "stereotype": null,
+  "isEnum": false,
+  "isExternal": false,
+  "isAbstract": false,
+  "attrs": [
+   "checkType : CheckType",
+   "thresholdValue : Decimal",
+   "stage : ProductionStage",
+   "effectiveFrom : DateTime",
+   "note : String",
+   "status : ActiveStatus"
+  ],
+  "ops": [],
+  "x": 110,
+  "y": 322
+ },
+ {
+  "id": "CheckRun",
+  "name": "CheckRun",
+  "stereotype": null,
+  "isEnum": false,
+  "isExternal": false,
+  "isAbstract": false,
+  "attrs": [
+   "runAt : DateTime",
+   "fromDate : Date",
+   "toDate : Date",
+   "checkedReportsCount : Integer {>= 0}"
+  ],
+  "ops": [],
+  "x": 435,
+  "y": 550
+ },
+ {
+  "id": "Exception",
+  "name": "Exception",
+  "stereotype": null,
+  "isEnum": false,
+  "isExternal": false,
+  "isAbstract": false,
+  "attrs": [
+   "gapDescription : String",
+   "detectedAt : DateTime",
+   "status : ExceptionStatus",
+   "negligibleReason : String",
+   "closedAt : DateTime"
+  ],
+  "ops": [],
+  "x": 435,
+  "y": 322
+ },
+ {
+  "id": "User",
+  "name": "User",
+  "stereotype": null,
+  "isEnum": false,
+  "isExternal": false,
+  "isAbstract": false,
+  "attrs": [
+   "fullName : String",
+   "username : String {unique}",
+   "password : String",
+   "role : UserRole",
+   "email : String {unique}",
+   "status : ActiveStatus"
+  ],
+  "ops": [],
+  "x": 110,
+  "y": 550
+ },
+ {
+  "id": "CheckType",
+  "name": "CheckType",
+  "stereotype": "«enumeration»",
+  "isEnum": true,
+  "isExternal": false,
+  "isAbstract": false,
+  "attrs": [
+   "QuantityGap",
+   "StageSkip",
+   "MaxDuration"
+  ],
+  "ops": [],
+  "x": 1183,
+  "y": 734
+ },
+ {
+  "id": "ExceptionStatus",
+  "name": "ExceptionStatus",
+  "stereotype": "«enumeration»",
+  "isEnum": true,
+  "isExternal": false,
+  "isAbstract": false,
+  "attrs": [
+   "Open",
+   "Fixed",
+   "Negligible"
+  ],
+  "ops": [],
+  "x": 825,
+  "y": 734
+ },
+ {
+  "id": "ImportStatus",
+  "name": "ImportStatus",
+  "stereotype": "«enumeration»",
+  "isEnum": true,
+  "isExternal": false,
+  "isAbstract": false,
+  "attrs": [
+   "Completed",
+   "Failed"
+  ],
+  "ops": [],
+  "x": 1183,
+  "y": 550
+ },
+ {
+  "id": "ActiveStatus",
+  "name": "ActiveStatus",
+  "stereotype": "«enumeration»",
+  "isEnum": true,
+  "isExternal": false,
+  "isAbstract": false,
+  "attrs": [
+   "Active",
+   "Inactive"
+  ],
+  "ops": [],
+  "x": 435,
+  "y": 734
+ },
+ {
+  "id": "UserRole",
+  "name": "UserRole",
+  "stereotype": "«enumeration»",
+  "isEnum": true,
+  "isExternal": false,
+  "isAbstract": false,
+  "attrs": [
+   "CEO",
+   "OperationsManager",
+   "PlanningController",
+   "SystemAdmin"
+  ],
+  "ops": [],
+  "x": 110,
+  "y": 734
+ },
+ {
+  "id": "ProductionStage",
+  "name": "ProductionStage",
+  "stereotype": "«enumeration»",
+  "isEnum": true,
+  "isExternal": false,
+  "isAbstract": false,
+  "attrs": [
+   "Cutting",
+   "Transfer",
+   "Planting",
+   "Spacing",
+   "ReadyForSale"
+  ],
+  "ops": [],
+  "x": 825,
+  "y": 550
+ }
+];
+const RELS=[{"type":"assoc","from":"ProductionReport","to":"WorkOrder","fromMult":"1..*","toMult":"1","fromRole":null,"toRole":null,"label":null,"points":[[825,125],[666,125]]},{"type":"assoc","from":"WorkOrder","to":"PlantType","fromMult":"1..*","toMult":"1","fromRole":null,"toRole":null,"label":null,"points":[[435,107],[269,107]]},{"type":"comp","from":"ProductionReport","to":"ReportVersion","fromMult":"1","toMult":"0..*","fromRole":null,"toRole":null,"label":null,"points":[[885,232],[885,322]]},{"type":"assoc","from":"ProductionReport","to":"ImportFile","fromMult":"0..*","toMult":"1","fromRole":null,"toRole":"firstImport","label":null,"points":[[1043,130],[1183,130]]},{"type":"assoc","from":"ProductionReport","to":"ImportFile","fromMult":"0..*","toMult":"1","fromRole":null,"toRole":"lastImport","label":null,"points":[[1043,158],[1183,158]]},{"type":"assoc","from":"ReportVersion","to":"ImportFile","fromMult":"0..*","toMult":"1","fromRole":null,"toRole":null,"label":null,"points":[[1036,352],[1138,352],[1138,192],[1183,192]]},{"type":"assoc","from":"ReportVersion","to":"Worker","fromMult":"0..*","toMult":"1","fromRole":null,"toRole":null,"label":null,"points":[[1036,372],[1183,372]]},{"type":"assoc","from":"ProductionReport","to":"Worker","fromMult":"1..*","toMult":"1","fromRole":null,"toRole":null,"label":null,"points":[[1043,218],[1088,218],[1088,342],[1183,342]]},{"type":"assoc","from":"Exception","to":"ProductionReport","fromMult":"0..*","toMult":"1","fromRole":null,"toRole":null,"label":null,"points":[[614,352],[755,352],[755,190],[825,190]]},{"type":"assoc","from":"Exception","to":"Threshold","fromMult":"0..*","toMult":"1","fromRole":null,"toRole":null,"label":null,"points":[[435,352],[282,352]]},{"type":"assoc","from":"Threshold","to":"PlantType","fromMult":"0..*","toMult":"0..1","fromRole":null,"toRole":null,"label":null,"points":[[155,322],[155,134]]},{"type":"assoc","from":"Threshold","to":"User","fromMult":"0..*","toMult":"1","fromRole":null,"toRole":"updatedBy","label":null,"points":[[155,446],[155,550]]},{"type":"assoc","from":"Exception","to":"CheckRun","fromMult":"0..*","toMult":"1","fromRole":null,"toRole":"detectedIn","label":null,"points":[[490,432],[490,550]]},{"type":"assoc","from":"Exception","to":"CheckRun","fromMult":"0..*","toMult":"0..1","fromRole":null,"toRole":"closedIn","label":null,"points":[[550,432],[550,550]]},{"type":"assoc","from":"Exception","to":"User","fromMult":"0..*","toMult":"0..1","fromRole":null,"toRole":"markedBy","label":null,"points":[[435,407],[365,407],[365,575],[295,575]]},{"type":"assoc","from":"CheckRun","to":"User","fromMult":"0..*","toMult":"1","fromRole":null,"toRole":"runBy","label":null,"points":[[435,615],[295,615]]},{"type":"assoc","from":"ImportFile","to":"User","fromMult":"0..*","toMult":"1","fromRole":null,"toRole":"importedBy","label":null,"points":[[1243,80],[1243,35],[50,35],[50,645],[110,645]]}];
+const NOTES=["Notes (optional attributes and conditions that the notation cannot express):","ProductionReport: startTime, endTime, defectReason are optional.   ReportVersion: startTime, endTime are optional.","Worker: workerName optional.   ImportFile: errorDetails optional.   Exception: negligibleReason (required when status = Negligible), closedAt optional.","Threshold: thresholdValue required for QuantityGap and MaxDuration; stage empty = all stages.   CheckRun: fromDate <= toDate."];
+// ── Constants ─────────────────────────────────────────────────────────────
+const HDR_H = 28, PAD = 6, LINE_H = 14, DIV_H = 1;
+const FM = 'font-family="IBM Plex Mono, monospace"';
+
+function escXml(s) {
+  return String(s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function boxH(cls) {
+  const hdrH = cls.stereotype ? 38 : HDR_H;
+  return hdrH + PAD + cls.attrs.length * LINE_H +
+    (cls.ops.length > 0 ? DIV_H + cls.ops.length * LINE_H : 0) + PAD;
+}
+
+function boxW(cls) {
+  // The stereotype counts: «external system» is wider than most class names.
+  const longest = [...cls.attrs, ...cls.ops, cls.name, cls.stereotype || '']
+    .reduce((m, s) => Math.max(m, s.length), 0);
+  return Math.max(120, Math.ceil(longest * 6.5) + 16);
+}
+
+function svgBox(cls) {
+  const w = boxW(cls), h = boxH(cls), { x, y } = cls;
+  const hdrH = cls.stereotype ? 38 : HDR_H;
+  // Three looks: domain class (blue), enumeration (gray dashed), «external system» (gray solid).
+  const border   = cls.isEnum ? '#94a3b8' : cls.isExternal ? '#64748b' : '#3b82f6';
+  const hdrFill  = cls.isEnum ? '#475569' : cls.isExternal ? '#64748b' : '#1e40af';
+  const bodyFill = cls.isEnum ? '#f8fafc' : cls.isExternal ? '#f1f5f9' : 'white';
+  const dash     = cls.isEnum ? 'stroke-dasharray="5 3"' : '';
+
+  let s = `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${bodyFill}" stroke="${border}" stroke-width="2" ${dash} rx="2"/>`;
+  s += `<rect x="${x}" y="${y}" width="${w}" height="${hdrH}" fill="${hdrFill}" rx="2"/>`;
+
+  if (cls.stereotype) {
+    s += `<text x="${x + w/2}" y="${y + 13}" text-anchor="middle" fill="white" font-size="9" ${FM}>${escXml(cls.stereotype)}</text>`;
+  }
+  const nameStyle = cls.isAbstract ? 'font-style:italic' : '';
+  const nameY = cls.stereotype ? y + hdrH - 8 : y + hdrH / 2 + 4;
+  s += `<text x="${x + w/2}" y="${nameY}" text-anchor="middle" fill="white" font-size="11" font-weight="700" ${FM} style="${nameStyle}">${escXml(cls.name)}</text>`;
+
+  const divY = y + hdrH;
+  s += `<line x1="${x}" y1="${divY}" x2="${x + w}" y2="${divY}" stroke="${border}" stroke-width="1"/>`;
+
+  let curY = divY + PAD + 10;
+  for (const a of cls.attrs) {
+    s += `<text x="${x + 6}" y="${curY}" text-anchor="start" fill="#1e293b" font-size="10.5" ${FM}>${escXml(a)}</text>`;
+    curY += LINE_H;
+  }
+  if (cls.ops.length > 0) {
+    const opDivY = divY + PAD + cls.attrs.length * LINE_H;
+    s += `<line x1="${x}" y1="${opDivY}" x2="${x + w}" y2="${opDivY}" stroke="${border}" stroke-width="1"/>`;
+    curY = opDivY + PAD + 10;
+    for (const o of cls.ops) {
+      s += `<text x="${x + 6}" y="${curY}" text-anchor="start" fill="#2563eb" font-size="10.5" font-style="italic" ${FM}>${escXml(o)}</text>`;
+      curY += LINE_H;
+    }
+  }
+  return s;
+}
+
+function svgRel(rel) {
+  const pts = rel.points.map(([px, py]) => `${px},${py}`).join(' ');
+  let mS = '', mE = '', dash = '';
+  if (rel.type === 'comp') mS = 'marker-start="url(#compFill)"';
+  if (rel.type === 'agg')  mS = 'marker-start="url(#aggHollow)"';
+  if (rel.type === 'gen')  mE = 'marker-end="url(#genHollow)"';
+  if (rel.type === 'dep')  { mE = 'marker-end="url(#arrOpen)"'; dash = 'stroke-dasharray="6 3"'; }
+  // 'assoc': no markers — plain line
+
+  let s = `<polyline class="cd-edge" points="${pts}" fill="none" stroke="#334155" stroke-width="1.8" ${dash} ${mS} ${mE}/>`;
+  // Multiplicity labels — placed just OUTSIDE each box, offset along the line
+  // (away from the box) and beside it, so BOTH ends are always legible.
+  const multLabel = (end, adj, txt) => {
+    const dx = adj[0] - end[0], dy = adj[1] - end[1];
+    const L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
+    const x = end[0] + ux * 16 - uy * 9, y = end[1] + uy * 16 + ux * 9 + 3;
+    return `<text x="${x}" y="${y}" text-anchor="middle" fill="#64748b" font-size="9.5" ${FM}>${escXml(txt)}</text>`;
+  };
+  if (rel.fromMult) s += multLabel(rel.points[0], rel.points[1], rel.fromMult);
+  if (rel.toMult) {
+    const n = rel.points.length;
+    s += multLabel(rel.points[n - 1], rel.points[n - 2], rel.toMult);
+  }
+  const roleLabel=(end,adj,txt)=>{const dx=adj[0]-end[0],dy=adj[1]-end[1];const L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L;const x=end[0]+ux*34+uy*9,y=end[1]+uy*34-ux*9+3;return '<text x="'+x+'" y="'+y+'" text-anchor="'+(Math.abs(ux)>0.5?'middle':'start')+'" fill="#0f766e" font-size="9.5" font-style="italic" '+FM+'>'+escXml(txt)+'</text>';};
+  if (rel.toRole) { const n=rel.points.length; s+=roleLabel(rel.points[n-1],rel.points[n-2],rel.toRole); }
+  if (rel.label) {
+    const mid = rel.points[Math.floor(rel.points.length / 2)];
+    s += `<text x="${mid[0]}" y="${mid[1] - 6}" text-anchor="middle" fill="#64748b" font-size="9.5" ${FM}>${escXml(rel.label)}</text>`;
+  }
+  return s;
+}
+
+// ── Hover highlight ─────────────────────────────────────────────────────────
+// Point at any relationship line to trace it through crossings: it brightens,
+// thickens, and lifts to the front, restoring on mouse-out. A wide transparent
+// overlay makes the thin line easy to grab. Call wireHover(svg) after innerHTML.
+// Only the visible line is lifted, never the overlay under the pointer (moving it
+// loses the pointer, so mouse-out never arrives); entering a line clears the last.
+let clearHover = null;
+function wireHover(svg) {
+  const reset = function () { if (clearHover) { clearHover(); clearHover = null; } };
+  svg.querySelectorAll('.cd-edge').forEach(function (line) {
+    const hit = line.cloneNode(false);
+    hit.removeAttribute('marker-start'); hit.removeAttribute('marker-end');
+    hit.removeAttribute('class');
+    hit.setAttribute('stroke', 'transparent');
+    hit.setAttribute('stroke-width', '16');
+    hit.setAttribute('fill', 'none');
+    hit.style.pointerEvents = 'stroke';
+    hit.style.cursor = 'pointer';
+    line.parentNode.insertBefore(hit, line.nextSibling); // transparent overlay on top
+    const s0 = line.getAttribute('stroke');
+    const w0 = line.getAttribute('stroke-width');
+    hit.addEventListener('mouseenter', function () {
+      reset();
+      const slot = document.createComment('e');
+      line.parentNode.insertBefore(slot, line);
+      line.style.pointerEvents = 'none';
+      line.parentNode.appendChild(line); // lift the line to the front
+      line.setAttribute('stroke', '#e6007e');
+      line.setAttribute('stroke-width', String(Math.max(3.4, parseFloat(w0 || '1.8') + 1.6)));
+      clearHover = function () {
+        line.setAttribute('stroke', s0); if (w0) line.setAttribute('stroke-width', w0);
+        line.style.pointerEvents = '';
+        if (slot.parentNode) { slot.parentNode.insertBefore(line, slot); slot.remove(); }
+      };
+    });
+    hit.addEventListener('mouseleave', reset);
+  });
+}
+
+function render() {
+  let maxX = 600, maxY = 400;
+  for (const cls of CLASSES) {
+    maxX = Math.max(maxX, cls.x + boxW(cls) + 60);
+    maxY = Math.max(maxY, cls.y + boxH(cls) + 80);
+  }
+
+  const defs = `<defs>
+    <pattern id="dotgrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="0.8" fill="#cbd5e1"/>
+    </pattern>
+    <marker id="genHollow" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto">
+      <polygon points="0,0 10,5 0,10" fill="white" stroke="#334155" stroke-width="1.5"/>
+    </marker>
+    <marker id="arrOpen" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <polyline points="0,0 9,4 0,8" fill="none" stroke="#334155" stroke-width="1.5"/>
+    </marker>
+    <marker id="compFill" markerWidth="14" markerHeight="10" refX="1" refY="5" orient="auto">
+      <polygon points="0,5 7,0 14,5 7,10" fill="#1e40af" stroke="#1e40af"/>
+    </marker>
+    <marker id="aggHollow" markerWidth="14" markerHeight="10" refX="1" refY="5" orient="auto">
+      <polygon points="0,5 7,0 14,5 7,10" fill="white" stroke="#334155"/>
+    </marker>
+  </defs>`;
+
+  // totalWidth / totalHeight include margins and space for the legend.
+  // RIGHT_MARGIN ≥ 40px, BOTTOM_MARGIN ≥ 70px (legend needs ~50px).
+  // These are already baked into maxX / maxY from the loop above (60px / 80px).
+  maxY += 75; maxX=Math.max(maxX,1000);
+  const totalWidth  = maxX;
+  const totalHeight = maxY;   // legend drawn at totalHeight - 60, inside this height
+
+  const bg    = `<rect width="${totalWidth}" height="${totalHeight}" fill="url(#dotgrid)"/>`;
+  const rels  = RELS.map(svgRel).join('');
+  const boxes = CLASSES.map(svgBox).join('');
+  // Legend is placed at totalHeight - 60 so it always lands inside the viewBox.
+  // The dependency entry appears only when the diagram actually has one (§7).
+  const hasDep  = RELS.some(r => r.type === 'dep');
+  const depLeg  = hasDep ? '  ⇢ Dependency («external system»)' : '';
+  const legend = `<text x="16" y="${totalHeight - 60}" fill="#64748b" font-size="9" ${FM}>── Association  ◇── Aggregation  ◆── Composition  ──▷ Generalization${depLeg}  |  Multiplicity at both ends of every association</text>`;
+
+  const svg = document.getElementById('diagram-svg');
+  svg.setAttribute('width',   totalWidth);
+  svg.setAttribute('height',  totalHeight);
+  svg.setAttribute('viewBox', `0 0 ${totalWidth} ${totalHeight}`);
+  const noteSvg=NOTES.map((t,i)=>'<text x="16" y="'+(totalHeight-126+i*16)+'" fill="#334155" font-size="10" '+FM+'>'+escXml(t)+'</text>').join('');
+  svg.innerHTML = defs + bg + rels + boxes + legend + noteSvg;
+  wireHover(svg);
+}
+
+
+function parseAttr(s){const m=s.match(/^(\w+)\s*(?::\s*([^{]+?))?\s*(?:\{(.*)\})?$/);return {visibility:'+',name:m[1],type:(m[2]||'').trim(),defaultValue:null,constraint:m[3]||null};}
+const diagramModel={kind:'class',title:'Mei Ami Nurseries - Class Diagram',parts:[{id:'part-1',label:'Domain model',splitRationale:'',
+ elements:CLASSES.map(c=>({kind:'class',id:c.id,name:c.name,isAbstract:false,stereotype:c.isEnum?'enumeration':null,attributes:c.attrs.map(parseAttr),operations:[],x:c.x,y:c.y,w:boxW(c),h:boxH(c)})),
+ relationships:RELS.map((r,i)=>({kind:'association',id:'rel'+(i+1),from:r.from,to:r.to,multFrom:r.fromMult,multTo:r.toMult,roleFrom:r.fromRole,roleTo:r.toRole,directed:false,aggregation:false,composition:r.type==='comp'}))}]};
+
+
+function xmlEscape(s){return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');}
+function downloadFile(filename,mimeType,content){const blob=new Blob([content],{type:mimeType});const url=URL.createObjectURL(blob);const a=Object.assign(document.createElement('a'),{href:url,download:filename});document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(url);a.remove();},1000);}
+function vis(v){return v==='+'?'public':v==='-'?'private':'protected';}
+function xmiBody(elements,rels){
+  const lines=[];
+  const ids=new Set(elements.map(e=>e.id));const prim=new Set();
+  for(const el of elements)for(const a of el.attributes)if(a.type&&!ids.has(a.type))prim.add(a.type);
+  for(const p of prim)lines.push('    <packagedElement xmi:type="uml:PrimitiveType" xmi:id="'+p+'" name="'+p+'"/>');
+  for(const el of elements){
+    if(el.stereotype==='enumeration'){
+      lines.push('    <packagedElement xmi:type="uml:Enumeration" xmi:id="'+el.id+'" name="'+xmlEscape(el.name)+'">');
+      for(const a of el.attributes)lines.push('      <ownedLiteral xmi:id="'+el.id+'_'+a.name+'" name="'+xmlEscape(a.name)+'"/>');
+      lines.push('    </packagedElement>');continue;}
+    lines.push('    <packagedElement xmi:type="uml:Class" xmi:id="'+el.id+'" name="'+xmlEscape(el.name)+'">');
+    for(const a of el.attributes)lines.push('      <ownedAttribute xmi:id="'+el.id+'_'+a.name+'" name="'+xmlEscape(a.name)+'" visibility="'+vis(a.visibility)+'"'+(a.type?' type="'+xmlEscape(a.type)+'"':'')+'/>');
+    lines.push('    </packagedElement>');
+  }
+  const upper=m=>m==='0..*'||m==='1..*'?'*':(m||'1').split('..').pop();
+  const lower=m=>(m||'1').split('..')[0]==='*'?'0':(m||'1').split('..')[0];
+  for(const r of rels){
+    const agg=r.composition?' aggregation="composite"':'';
+    lines.push('    <packagedElement xmi:type="uml:Association" xmi:id="'+r.id+'" memberEnd="'+r.id+'_e1 '+r.id+'_e2">');
+    lines.push('      <ownedEnd xmi:type="uml:Property" xmi:id="'+r.id+'_e1" association="'+r.id+'" type="'+r.from+'"'+agg+'>');
+    lines.push('        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="'+r.id+'_e1_l" value="'+lower(r.multFrom)+'"/>');
+    lines.push('        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="'+r.id+'_e1_u" value="'+upper(r.multFrom)+'"/>');
+    lines.push('      </ownedEnd>');
+    lines.push('      <ownedEnd xmi:type="uml:Property" xmi:id="'+r.id+'_e2" association="'+r.id+'" type="'+r.to+'"'+(r.roleTo?' name="'+xmlEscape(r.roleTo)+'"':'')+'>');
+    lines.push('        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="'+r.id+'_e2_l" value="'+lower(r.multTo)+'"/>');
+    lines.push('        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="'+r.id+'_e2_u" value="'+upper(r.multTo)+'"/>');
+    lines.push('      </ownedEnd>');
+    lines.push('    </packagedElement>');
+  }
+  return lines.join('\n');
+}
+function exportXMI(){
+  const m=diagramModel;const title=xmlEscape(m.title||'diagram');
+  const body=xmiBody(m.parts.flatMap(p=>p.elements),m.parts.flatMap(p=>p.relationships));
+  const x='<?xml version="1.0" encoding="UTF-8"?>\n<xmi:XMI xmi:version="2.1" xmlns:xmi="http://www.omg.org/XMI" xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML">\n  <uml:Model xmi:id="model_1" name="'+title+'">\n'+body+'\n  </uml:Model>\n</xmi:XMI>';
+  downloadFile('MeiAmi_class_diagram.xmi','application/xml',x);
+}
+
+document.addEventListener('DOMContentLoaded', render);
+</script></body></html>
