@@ -2,10 +2,10 @@
 <html lang="en"><head><meta charset="UTF-8"><title>Mei Ami Nurseries - Class Diagram</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>body{margin:0;background:#f1f5f9;font-family:'IBM Plex Mono',monospace}svg{display:block}
-.title{padding:8px 12px;font-size:13px;font-weight:700;color:#1e293b}
+#tabs{padding:0 12px 8px}.tab{margin-right:6px;padding:4px 10px;border:1px solid #94a3b8;background:#fff;border-radius:4px;font-family:inherit;font-size:12px;cursor:pointer}.tab.on{background:#1e40af;color:#fff;border-color:#1e40af}.title{padding:8px 12px;font-size:13px;font-weight:700;color:#1e293b}
 .vp-export-btn{position:fixed;bottom:20px;right:20px;z-index:1000;background:#1e40af;color:#fff;border:none;border-radius:6px;padding:8px 16px;font-size:13px;cursor:pointer;font-family:'IBM Plex Mono',monospace}.vp-export-btn:hover{background:#1e3a8a}</style></head>
 <body><div class="title">Mei Ami Nurseries - Production Reporting System - Class Diagram</div>
-<svg id="diagram-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="tabs"></div><svg id="diagram-svg" xmlns="http://www.w3.org/2000/svg"></svg>
 <button class="vp-export-btn" onclick="exportXMI()">Download .xmi (Visual Paradigm)</button>
 <script>
 const CLASSES=[
@@ -20,7 +20,11 @@ const CLASSES=[
    "workOrderNumber : String {unique}",
    "strainName : String",
    "plannedQuantity : Integer {> 0}",
-   "location : String [0..1]"
+   "location : String [0..1]",
+   "status : WorkOrderStatus",
+   "/currentStage : ProductionStage",
+   "/totalDefects : Integer",
+   "/expectedQuantity : Integer"
   ],
   "ops": [],
   "x": 468,
@@ -90,7 +94,8 @@ const CLASSES=[
    "startTime : Time [0..1]",
    "endTime : Time [0..1]",
    "goodQuantity : Integer",
-   "defectQuantity : Integer"
+   "defectQuantity : Integer",
+   "/changedFields : String [*]"
   ],
   "ops": [],
   "x": 858,
@@ -110,7 +115,9 @@ const CLASSES=[
    "identicalRowsCount : Integer {>= 0}",
    "rejectedRowsCount : Integer {>= 0}",
    "errorDetails : String [0..1]",
-   "status : ImportStatus"
+   "status : ImportStatus",
+   "/reportsFrom : Date",
+   "/reportsTo : Date"
   ],
   "ops": [],
   "x": 1216,
@@ -164,7 +171,8 @@ const CLASSES=[
    "detectedAt : DateTime",
    "status : ExceptionStatus",
    "negligibleReason : String [0..1]",
-   "closedAt : DateTime [0..1]"
+   "closedAt : DateTime [0..1]",
+   "/handlingTime : Integer [0..1]"
   ],
   "ops": [],
   "x": 468,
@@ -182,6 +190,7 @@ const CLASSES=[
    "username : String {unique}",
    "password : String",
    "role : UserRole",
+   "isSystemAdmin : Boolean",
    "email : String {unique}",
    "status : ActiveStatus"
   ],
@@ -199,7 +208,8 @@ const CLASSES=[
   "attrs": [
    "QuantityGap",
    "StageSkip",
-   "MaxDuration"
+   "MaxDuration",
+   "MinDuration"
   ],
   "ops": [],
   "x": 1216,
@@ -261,8 +271,7 @@ const CLASSES=[
   "attrs": [
    "CEO",
    "OperationsManager",
-   "PlanningController",
-   "SystemAdmin"
+   "PlanningController"
   ],
   "ops": [],
   "x": 110,
@@ -285,10 +294,26 @@ const CLASSES=[
   "ops": [],
   "x": 858,
   "y": 550
+ },
+ {
+  "id": "WorkOrderStatus",
+  "name": "WorkOrderStatus",
+  "stereotype": "«enumeration»",
+  "isEnum": true,
+  "isExternal": false,
+  "isAbstract": false,
+  "attrs": [
+   "Open",
+   "Closed"
+  ],
+  "ops": [],
+  "x": 660,
+  "y": 734
  }
 ];
-const RELS=[{"type":"assoc","from":"ProductionReport","to":"WorkOrder","fromMult":"1..*","toMult":"1","fromRole":null,"toRole":null,"label":null,"points":[[858,125],[699,125]]},{"type":"assoc","from":"WorkOrder","to":"PlantType","fromMult":"1..*","toMult":"1","fromRole":null,"toRole":null,"label":null,"points":[[468,107],[269,107]]},{"type":"comp","from":"ProductionReport","to":"ReportVersion","fromMult":"1","toMult":"0..*","fromRole":null,"toRole":null,"label":null,"points":[[918,232],[918,322]]},{"type":"assoc","from":"ProductionReport","to":"ImportFile","fromMult":"0..*","toMult":"1","fromRole":null,"toRole":"firstImport","label":null,"points":[[1076,130],[1216,130]]},{"type":"assoc","from":"ProductionReport","to":"ImportFile","fromMult":"0..*","toMult":"1","fromRole":null,"toRole":"lastImport","label":null,"points":[[1076,158],[1216,158]]},{"type":"assoc","from":"ReportVersion","to":"ImportFile","fromMult":"0..*","toMult":"1","fromRole":null,"toRole":null,"label":null,"points":[[1069,352],[1171,352],[1171,192],[1216,192]]},{"type":"assoc","from":"ReportVersion","to":"Worker","fromMult":"0..*","toMult":"1","fromRole":null,"toRole":null,"label":null,"points":[[1069,372],[1216,372]]},{"type":"assoc","from":"ProductionReport","to":"Worker","fromMult":"1..*","toMult":"1","fromRole":null,"toRole":null,"label":null,"points":[[1076,218],[1121,218],[1121,342],[1216,342]]},{"type":"assoc","from":"Exception","to":"ProductionReport","fromMult":"0..*","toMult":"1","fromRole":null,"toRole":null,"label":null,"points":[[692,352],[788,352],[788,190],[858,190]]},{"type":"assoc","from":"Exception","to":"Threshold","fromMult":"0..*","toMult":"1","fromRole":null,"toRole":null,"label":null,"points":[[468,352],[328,352]]},{"type":"assoc","from":"Threshold","to":"PlantType","fromMult":"0..*","toMult":"0..1","fromRole":null,"toRole":null,"label":null,"points":[[155,322],[155,134]]},{"type":"assoc","from":"Threshold","to":"User","fromMult":"0..*","toMult":"1","fromRole":null,"toRole":"updatedBy","label":null,"points":[[155,446],[155,550]]},{"type":"assoc","from":"Exception","to":"CheckRun","fromMult":"0..*","toMult":"1","fromRole":null,"toRole":"detectedIn","label":null,"points":[[523,432],[523,550]]},{"type":"assoc","from":"Exception","to":"CheckRun","fromMult":"0..*","toMult":"0..1","fromRole":null,"toRole":"closedIn","label":null,"points":[[583,432],[583,550]]},{"type":"assoc","from":"Exception","to":"User","fromMult":"0..*","toMult":"0..1","fromRole":null,"toRole":"markedBy","label":null,"points":[[468,407],[398,407],[398,575],[295,575]]},{"type":"assoc","from":"CheckRun","to":"User","fromMult":"0..*","toMult":"1","fromRole":null,"toRole":"runBy","label":null,"points":[[468,615],[295,615]]},{"type":"assoc","from":"ImportFile","to":"User","fromMult":"0..*","toMult":"1","fromRole":null,"toRole":"importedBy","label":null,"points":[[1276,80],[1276,35],[50,35],[50,645],[110,645]]}];
-const NOTES=["Notes: an attribute written without [0..1] is mandatory; [0..1] marks an optional attribute.","Exception: negligibleReason is required when status = Negligible.   Threshold: thresholdValue is required for QuantityGap and MaxDuration; stage empty = all stages.","CheckRun: fromDate <= toDate."];
+const VIEWS=[{"id": "v1", "title": "Diagram 1: Overview (names only)", "W": 830, "H": 905, "items": [{"id": "PlantType", "mode": "name", "x": 300, "y": 100, "w": 120, "h": 40, "diag": null}, {"id": "WorkOrder", "mode": "name", "x": 300, "y": 190, "w": 120, "h": 40, "diag": null}, {"id": "ProductionReport", "mode": "name", "x": 300, "y": 290, "w": 120, "h": 40, "diag": null}, {"id": "Worker", "mode": "name", "x": 70, "y": 290, "w": 120, "h": 40, "diag": null}, {"id": "ImportFile", "mode": "name", "x": 560, "y": 290, "w": 120, "h": 40, "diag": null}, {"id": "ReportVersion", "mode": "name", "x": 300, "y": 400, "w": 120, "h": 40, "diag": null}, {"id": "ImportStatus", "mode": "name", "x": 560, "y": 100, "w": 120, "h": 50, "diag": null}, {"id": "WorkOrderStatus", "mode": "name", "x": 560, "y": 190, "w": 120, "h": 50, "diag": null}, {"id": "ProductionStage", "mode": "name", "x": 70, "y": 190, "w": 120, "h": 50, "diag": null}, {"id": "CheckType", "mode": "name", "x": 70, "y": 520, "w": 120, "h": 50, "diag": null}, {"id": "ActiveStatus", "mode": "name", "x": 300, "y": 520, "w": 120, "h": 50, "diag": null}, {"id": "UserRole", "mode": "name", "x": 560, "y": 520, "w": 120, "h": 50, "diag": null}, {"id": "Threshold", "mode": "name", "x": 70, "y": 610, "w": 120, "h": 40, "diag": null}, {"id": "User", "mode": "name", "x": 560, "y": 610, "w": 120, "h": 40, "diag": null}, {"id": "Exception", "mode": "name", "x": 300, "y": 735, "w": 120, "h": 40, "diag": null}, {"id": "CheckRun", "mode": "name", "x": 560, "y": 735, "w": 120, "h": 40, "diag": null}, {"id": "ExceptionStatus", "mode": "name", "x": 70, "y": 805, "w": 120, "h": 50, "diag": null}], "rels": [{"idx": 1, "points": [[360, 190], [360, 140]]}, {"idx": 0, "points": [[360, 290], [360, 230]]}, {"idx": 2, "points": [[360, 330], [360, 400]]}, {"idx": 3, "points": [[420, 299], [560, 299]]}, {"idx": 4, "points": [[420, 321], [560, 321]]}, {"idx": 5, "points": [[420, 420], [610, 420], [610, 330]]}, {"idx": 6, "points": [[300, 420], [130, 420], [130, 330]]}, {"idx": 7, "points": [[300, 310], [190, 310]]}, {"idx": 16, "points": [[680, 310], [806, 310], [806, 630], [680, 630]]}, {"idx": 8, "points": [[320, 330], [320, 365], [14, 365], [14, 755], [300, 755]]}, {"idx": 10, "points": [[70, 630], [30, 630], [30, 120], [300, 120]]}, {"idx": 11, "points": [[190, 630], [560, 630]]}, {"idx": 9, "points": [[320, 735], [320, 682], [130, 682], [130, 650]]}, {"idx": 14, "points": [[380, 735], [380, 682], [590, 682], [590, 650]]}, {"idx": 15, "points": [[655, 735], [655, 650]]}, {"idx": 12, "points": [[420, 744], [560, 744]]}, {"idx": 13, "points": [[420, 766], [560, 766]]}], "frames": [{"x": 44, "y": 50, "w": 752, "h": 420, "label": "Import & Production Reports (Diagram 2)", "fill": "#eff6ff"}, {"x": 44, "y": 485, "w": 752, "h": 190, "label": "Thresholds & Access (Diagram 4)", "fill": "#f0fdf4"}, {"x": 44, "y": 690, "w": 752, "h": 185, "label": "Checks & Exceptions (Diagram 3)", "fill": "#fff7ed"}], "notes": ["Names only: attributes are in Diagrams 2-4. There are no external systems."]}, {"id": "v2", "title": "Diagram 2: Import & Production Reports", "W": 700, "H": 860, "items": [{"id": "WorkOrder", "mode": "full", "x": 30, "y": 60, "w": 231, "h": 152, "diag": null}, {"id": "PlantType", "mode": "full", "x": 430, "y": 60, "w": 159, "h": 54, "diag": null}, {"id": "User", "mode": "edge", "x": 430, "y": 140, "w": 120, "h": 54, "diag": 4}, {"id": "ProductionReport", "mode": "full", "x": 30, "y": 270, "w": 218, "h": 152, "diag": null}, {"id": "ImportFile", "mode": "full", "x": 430, "y": 270, "w": 244, "h": 166, "diag": null}, {"id": "ReportVersion", "mode": "full", "x": 30, "y": 490, "w": 211, "h": 152, "diag": null}, {"id": "Worker", "mode": "full", "x": 480, "y": 490, "w": 185, "h": 68, "diag": null}, {"id": "ProductionStage", "mode": "full", "x": 30, "y": 690, "w": 120, "h": 120, "diag": null}, {"id": "WorkOrderStatus", "mode": "full", "x": 200, "y": 690, "w": 120, "h": 78, "diag": null}, {"id": "ImportStatus", "mode": "full", "x": 370, "y": 690, "w": 120, "h": 78, "diag": null}], "rels": [{"idx": 0, "points": [[140, 270], [140, 212]]}, {"idx": 1, "points": [[261, 87], [430, 87]]}, {"idx": 2, "points": [[140, 422], [140, 490]]}, {"idx": 3, "points": [[248, 300], [430, 300]]}, {"idx": 4, "points": [[248, 340], [430, 340]]}, {"idx": 5, "points": [[241, 510], [330, 510], [330, 470], [450, 470], [450, 436]]}, {"idx": 6, "points": [[241, 535], [480, 535]]}, {"idx": 7, "points": [[248, 390], [380, 390], [380, 510], [480, 510]]}, {"idx": 16, "points": [[480, 270], [480, 194]]}], "frames": [], "notes": ["[0..1] optional  |  / computed  |  [*] collection of values", "ImportFile: errorDetails holds one text per import (row and reason of each rejected row)."]}, {"id": "v3", "title": "Diagram 3: Checks & Exceptions", "W": 680, "H": 650, "items": [{"id": "ProductionReport", "mode": "edge", "x": 30, "y": 70, "w": 120, "h": 54, "diag": 2}, {"id": "Threshold", "mode": "edge", "x": 250, "y": 70, "w": 120, "h": 54, "diag": 4}, {"id": "User", "mode": "edge", "x": 440, "y": 70, "w": 120, "h": 54, "diag": 4}, {"id": "Exception", "mode": "full", "x": 250, "y": 250, "w": 224, "h": 124, "diag": null}, {"id": "CheckRun", "mode": "full", "x": 250, "y": 470, "w": 250, "h": 96, "diag": null}, {"id": "ExceptionStatus", "mode": "full", "x": 30, "y": 470, "w": 120, "h": 92, "diag": null}], "rels": [{"idx": 8, "points": [[250, 290], [90, 290], [90, 124]]}, {"idx": 9, "points": [[300, 250], [300, 124]]}, {"idx": 14, "points": [[460, 250], [460, 124]]}, {"idx": 12, "points": [[300, 374], [300, 470]]}, {"idx": 13, "points": [[400, 374], [400, 470]]}, {"idx": 15, "points": [[500, 518], [620, 518], [620, 97], [560, 97]]}], "frames": [], "notes": ["[0..1] optional  |  / computed  |  [*] collection of values", "Exception: negligibleReason is required when status = Negligible.", "CheckRun: fromDate <= toDate."]}, {"id": "v4", "title": "Diagram 4: Thresholds & Access", "W": 680, "H": 580, "items": [{"id": "PlantType", "mode": "edge", "x": 30, "y": 60, "w": 120, "h": 54, "diag": 2}, {"id": "Threshold", "mode": "full", "x": 30, "y": 170, "w": 218, "h": 124, "diag": null}, {"id": "User", "mode": "full", "x": 420, "y": 170, "w": 185, "h": 138, "diag": null}, {"id": "CheckType", "mode": "full", "x": 30, "y": 380, "w": 120, "h": 106, "diag": null}, {"id": "ProductionStage", "mode": "full", "x": 190, "y": 380, "w": 120, "h": 120, "diag": null}, {"id": "ActiveStatus", "mode": "full", "x": 350, "y": 380, "w": 120, "h": 78, "diag": null}, {"id": "UserRole", "mode": "full", "x": 510, "y": 380, "w": 133, "h": 92, "diag": null}], "rels": [{"idx": 10, "points": [[90, 170], [90, 114]]}, {"idx": 11, "points": [[248, 230], [420, 230]]}], "frames": [], "notes": ["[0..1] optional  |  / computed  |  [*] collection of values", "Threshold: thresholdValue is required for QuantityGap, MaxDuration, MinDuration", "(not for StageSkip). An empty stage means all stages."]}];
+const RELS=[{"type":"assoc","from":"ProductionReport","to":"WorkOrder","fromMult":"1..*","toMult":"1","fromRole":null,"toRole":null,"label":null,"points":[[858,125],[699,125]]},{"type":"assoc","from":"WorkOrder","to":"PlantType","fromMult":"1..*","toMult":"1","fromRole":null,"toRole":null,"label":null,"points":[[468,107],[269,107]]},{"type":"comp","from":"ProductionReport","to":"ReportVersion","fromMult":"1","toMult":"0..*","fromRole":null,"toRole":null,"label":null,"points":[[918,232],[918,322]]},{"type":"assoc","from":"ProductionReport","to":"ImportFile","fromMult":"0..*","toMult":"1","fromRole":null,"toRole":"firstImport","label":null,"points":[[1076,130],[1216,130]]},{"type":"assoc","from":"ProductionReport","to":"ImportFile","fromMult":"0..*","toMult":"1","fromRole":null,"toRole":"lastImport","label":null,"points":[[1076,158],[1216,158]]},{"type":"assoc","from":"ReportVersion","to":"ImportFile","fromMult":"0..*","toMult":"1","fromRole":null,"toRole":null,"label":null,"points":[[1069,352],[1171,352],[1171,192],[1216,192]]},{"type":"assoc","from":"ReportVersion","to":"Worker","fromMult":"0..*","toMult":"1","fromRole":null,"toRole":null,"label":null,"points":[[1069,372],[1216,372]]},{"type":"assoc","from":"ProductionReport","to":"Worker","fromMult":"1..*","toMult":"1","fromRole":null,"toRole":null,"label":null,"points":[[1076,218],[1121,218],[1121,342],[1216,342]]},{"type":"assoc","from":"Exception","to":"ProductionReport","fromMult":"0..*","toMult":"1","fromRole":null,"toRole":null,"label":null,"points":[[692,352],[788,352],[788,190],[858,190]]},{"type":"assoc","from":"Exception","to":"Threshold","fromMult":"0..*","toMult":"1","fromRole":null,"toRole":null,"label":null,"points":[[468,352],[328,352]]},{"type":"assoc","from":"Threshold","to":"PlantType","fromMult":"0..*","toMult":"0..1","fromRole":null,"toRole":null,"label":null,"points":[[155,322],[155,134]]},{"type":"assoc","from":"Threshold","to":"User","fromMult":"0..*","toMult":"1","fromRole":null,"toRole":"updatedBy","label":null,"points":[[155,446],[155,550]]},{"type":"assoc","from":"Exception","to":"CheckRun","fromMult":"0..*","toMult":"1","fromRole":null,"toRole":"detectedIn","label":null,"points":[[523,446],[523,550]]},{"type":"assoc","from":"Exception","to":"CheckRun","fromMult":"0..*","toMult":"0..1","fromRole":null,"toRole":"closedIn","label":null,"points":[[583,446],[583,550]]},{"type":"assoc","from":"Exception","to":"User","fromMult":"0..*","toMult":"0..1","fromRole":null,"toRole":"markedBy","label":null,"points":[[468,407],[398,407],[398,575],[295,575]]},{"type":"assoc","from":"CheckRun","to":"User","fromMult":"0..*","toMult":"1","fromRole":null,"toRole":"runBy","label":null,"points":[[468,615],[295,615]]},{"type":"assoc","from":"ImportFile","to":"User","fromMult":"0..*","toMult":"1","fromRole":null,"toRole":"importedBy","label":null,"points":[[1276,80],[1276,35],[50,35],[50,645],[110,645]]}];
+const NOTES=["Notes: an attribute written without [0..1] is mandatory; [0..1] marks an optional attribute; [*] marks a collection of values.", "A name starting with / is a computed attribute: it is calculated from other data, not entered or stored.", "Exception: negligibleReason is required when status = Negligible.   Threshold: thresholdValue is required for QuantityGap, MaxDuration and MinDuration (not for StageSkip); stage empty = all stages.", "CheckRun: fromDate <= toDate."];
 // ── Constants ─────────────────────────────────────────────────────────────
 const HDR_H = 28, PAD = 6, LINE_H = 14, DIV_H = 1;
 const FM = 'font-family="IBM Plex Mono, monospace"';
@@ -301,6 +326,7 @@ function escXml(s) {
 
 function boxH(cls) {
   const hdrH = cls.stereotype ? 38 : HDR_H;
+  if (cls.attrs.length===0 && cls.ops.length===0) return cls.stereotype ? 50 : 40;
   return hdrH + PAD + cls.attrs.length * LINE_H +
     (cls.ops.length > 0 ? DIV_H + cls.ops.length * LINE_H : 0) + PAD;
 }
@@ -314,11 +340,11 @@ function boxW(cls) {
 
 function svgBox(cls) {
   const w = boxW(cls), h = boxH(cls), { x, y } = cls;
-  const hdrH = cls.stereotype ? 38 : HDR_H;
+  const hdrH = (cls.attrs.length===0 && cls.ops.length===0) ? h : (cls.stereotype ? 38 : HDR_H);
   // Three looks: domain class (blue), enumeration (gray dashed), «external system» (gray solid).
-  const border   = cls.isEnum ? '#94a3b8' : cls.isExternal ? '#64748b' : '#3b82f6';
-  const hdrFill  = cls.isEnum ? '#475569' : cls.isExternal ? '#64748b' : '#1e40af';
-  const bodyFill = cls.isEnum ? '#f8fafc' : cls.isExternal ? '#f1f5f9' : 'white';
+  const border   = cls.isEdge ? '#93c5fd' : cls.isEnum ? '#94a3b8' : cls.isExternal ? '#64748b' : '#3b82f6';
+  const hdrFill  = cls.isEdge ? '#60a5fa' : cls.isEnum ? '#475569' : cls.isExternal ? '#64748b' : '#1e40af';
+  const bodyFill = cls.isEdge ? '#eff6ff' : cls.isEnum ? '#f8fafc' : cls.isExternal ? '#f1f5f9' : 'white';
   const dash     = cls.isEnum ? 'stroke-dasharray="5 3"' : '';
 
   let s = `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${bodyFill}" stroke="${border}" stroke-width="2" ${dash} rx="2"/>`;
@@ -366,15 +392,15 @@ function svgRel(rel) {
   const multLabel = (end, adj, txt) => {
     const dx = adj[0] - end[0], dy = adj[1] - end[1];
     const L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
-    const x = end[0] + ux * 16 - uy * 9, y = end[1] + uy * 16 + ux * 9 + 3;
-    return `<text x="${x}" y="${y}" text-anchor="middle" fill="#64748b" font-size="9.5" ${FM}>${escXml(txt)}</text>`;
+    let x = end[0] + ux * 16 - uy * 9; const y = end[1] + uy * 16 + ux * 9 + 3; let anc='middle'; if (Math.abs(ux) < 0.5) { anc = uy < 0 ? 'start' : 'end'; x = end[0] + (uy < 0 ? 12 : -12); }
+    return `<text x="${x}" y="${y}" text-anchor="${anc}" fill="#64748b" font-size="9.5" ${FM}>${escXml(txt)}</text>`;
   };
   if (rel.fromMult) s += multLabel(rel.points[0], rel.points[1], rel.fromMult);
   if (rel.toMult) {
     const n = rel.points.length;
     s += multLabel(rel.points[n - 1], rel.points[n - 2], rel.toMult);
   }
-  const roleLabel=(end,adj,txt)=>{const dx=adj[0]-end[0],dy=adj[1]-end[1];const L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L;const x=end[0]+ux*34+uy*9,y=end[1]+uy*34-ux*9+3;return '<text x="'+x+'" y="'+y+'" text-anchor="'+(Math.abs(ux)>0.5?'middle':'start')+'" fill="#0f766e" font-size="9.5" font-style="italic" '+FM+'>'+escXml(txt)+'</text>';};
+  const roleLabel=(end,adj,txt)=>{const dx=adj[0]-end[0],dy=adj[1]-end[1];const L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L;const dd=Math.abs(ux)>0.5?70:38;const x=end[0]+ux*dd+uy*9,y=end[1]+uy*dd-ux*9+3;return '<text x="'+x+'" y="'+y+'" text-anchor="'+(Math.abs(ux)>0.5?'middle':(uy<0?'end':'start'))+'" fill="#0f766e" font-size="9.5" font-style="italic" '+FM+'>'+escXml(txt)+'</text>';};
   if (rel.toRole) { const n=rel.points.length; s+=roleLabel(rel.points[n-1],rel.points[n-2],rel.toRole); }
   if (rel.label) {
     const mid = rel.points[Math.floor(rel.points.length / 2)];
@@ -422,14 +448,15 @@ function wireHover(svg) {
   });
 }
 
+let CUR='v1';
+function setView(id){CUR=id;render();document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',t.dataset.v===id);});}
 function render() {
-  let maxX = 600, maxY = 400;
-  for (const cls of CLASSES) {
-    maxX = Math.max(maxX, cls.x + boxW(cls) + 60);
-    maxY = Math.max(maxY, cls.y + boxH(cls) + 80);
-  }
-
-  const defs = `<defs>
+  const V=VIEWS.find(function(v){return v.id===CUR;});
+  const byId={};CLASSES.forEach(function(c){byId[c.id]=c;});
+  const boxes=V.items.map(function(it){const c=byId[it.id];
+    const attrs=it.mode==='full'?c.attrs:(it.mode==='name'?[]:['(\u2192 Diagram '+it.diag+')']);
+    return Object.assign({},c,{attrs:attrs,x:it.x,y:it.y,isEdge:it.mode==='edge'});});
+  const defs_unused = `<defs>
     <pattern id="dotgrid" width="24" height="24" patternUnits="userSpaceOnUse">
       <circle cx="12" cy="12" r="0.8" fill="#cbd5e1"/>
     </pattern>
@@ -446,34 +473,36 @@ function render() {
       <polygon points="0,5 7,0 14,5 7,10" fill="white" stroke="#334155"/>
     </marker>
   </defs>`;
-
-  // totalWidth / totalHeight include margins and space for the legend.
-  // RIGHT_MARGIN ≥ 40px, BOTTOM_MARGIN ≥ 70px (legend needs ~50px).
-  // These are already baked into maxX / maxY from the loop above (60px / 80px).
-  maxY += 75; maxX=Math.max(maxX,1000);
-  const totalWidth  = maxX;
-  const totalHeight = maxY;   // legend drawn at totalHeight - 60, inside this height
-
-  const bg    = `<rect width="${totalWidth}" height="${totalHeight}" fill="url(#dotgrid)"/>`;
-  const rels  = RELS.map(svgRel).join('');
-  const boxes = CLASSES.map(svgBox).join('');
-  // Legend is placed at totalHeight - 60 so it always lands inside the viewBox.
-  // The dependency entry appears only when the diagram actually has one (§7).
-  const hasDep  = RELS.some(r => r.type === 'dep');
-  const depLeg  = hasDep ? '  ⇢ Dependency («external system»)' : '';
-  const legend = `<text x="16" y="${totalHeight - 60}" fill="#64748b" font-size="9" ${FM}>── Association  ◇── Aggregation  ◆── Composition  ──▷ Generalization${depLeg}  |  Multiplicity at both ends of every association</text>`;
-
-  const svg = document.getElementById('diagram-svg');
-  svg.setAttribute('width',   totalWidth);
-  svg.setAttribute('height',  totalHeight);
-  svg.setAttribute('viewBox', `0 0 ${totalWidth} ${totalHeight}`);
-  const noteSvg=NOTES.map((t,i)=>'<text x="16" y="'+(totalHeight-126+i*16)+'" fill="#334155" font-size="10" '+FM+'>'+escXml(t)+'</text>').join('');
-  svg.innerHTML = defs + bg + rels + boxes + legend + noteSvg;
+  const bg='<rect width="'+V.W+'" height="'+V.H+'" fill="white"/>';
+  const frames=(V.frames||[]).map(function(f){return '<rect x="'+f.x+'" y="'+f.y+'" width="'+f.w+'" height="'+f.h+'" rx="10" fill="'+f.fill+'" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6 4"/><text x="'+(f.x+14)+'" y="'+(f.y+20)+'" fill="#334155" font-size="12" font-weight="700" '+FM+'>'+escXml(f.label)+'</text>';}).join('');
+  const rels=V.rels.map(function(r){const base=RELS[r.idx];return svgRel(Object.assign({},base,{points:r.points}));}).join('');
+  const bx=boxes.map(svgBox).join('');
+  const title='<text x="16" y="28" fill="#1e293b" font-size="14" font-weight="700" '+FM+'>'+escXml(V.title)+'</text>';
+  const notes=(V.notes||[]).map(function(t,i){return '<text x="16" y="'+(V.H-12-(V.notes.length-1-i)*16)+'" fill="#334155" font-size="10" '+FM+'>'+escXml(t)+'</text>';}).join('');
+  const svg=document.getElementById('diagram-svg');
+  svg.setAttribute('width',V.W);svg.setAttribute('height',V.H);svg.setAttribute('viewBox','0 0 '+V.W+' '+V.H);
+  svg.innerHTML=defs_ + bg + frames + title + rels + bx + notes;
   wireHover(svg);
 }
+const defs_=(function(){return `<defs>
+    <pattern id="dotgrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="0.8" fill="#cbd5e1"/>
+    </pattern>
+    <marker id="genHollow" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto">
+      <polygon points="0,0 10,5 0,10" fill="white" stroke="#334155" stroke-width="1.5"/>
+    </marker>
+    <marker id="arrOpen" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <polyline points="0,0 9,4 0,8" fill="none" stroke="#334155" stroke-width="1.5"/>
+    </marker>
+    <marker id="compFill" markerWidth="14" markerHeight="10" refX="1" refY="5" orient="auto">
+      <polygon points="0,5 7,0 14,5 7,10" fill="#1e40af" stroke="#1e40af"/>
+    </marker>
+    <marker id="aggHollow" markerWidth="14" markerHeight="10" refX="1" refY="5" orient="auto">
+      <polygon points="0,5 7,0 14,5 7,10" fill="white" stroke="#334155"/>
+    </marker>
+  </defs>`;})();
 
-
-function parseAttr(s){const m=s.match(/^(\w+)\s*(?::\s*([^{]+?))?\s*(?:\{(.*)\})?$/);let t=(m[2]||'').trim();const opt=/\[0\.\.1\]/.test(t);t=t.replace(/\s*\[0\.\.1\]/,'');return {visibility:'+',name:m[1],type:t,optional:opt,defaultValue:null,constraint:m[3]||null};}
+function parseAttr(s){const m=s.match(/^(\/?)(\w+)\s*(?::\s*([^{]+?))?\s*(?:\{(.*)\})?$/);let t=(m[3]||'').trim();const opt=/\[0\.\.1\]/.test(t);const many=/\[\*\]/.test(t);t=t.replace(/\s*\[(?:0\.\.1|\*)\]/,'');return {visibility:'+',name:m[2],type:t,optional:opt,many:many,derived:m[1]==='/',defaultValue:null,constraint:m[4]||null};}
 const diagramModel={kind:'class',title:'Mei Ami Nurseries - Class Diagram',parts:[{id:'part-1',label:'Domain model',splitRationale:'',
  elements:CLASSES.map(c=>({kind:'class',id:c.id,name:c.name,isAbstract:false,stereotype:c.isEnum?'enumeration':null,attributes:c.attrs.map(parseAttr),operations:[],x:c.x,y:c.y,w:boxW(c),h:boxH(c)})),
  relationships:RELS.map((r,i)=>({kind:'association',id:'rel'+(i+1),from:r.from,to:r.to,multFrom:r.fromMult,multTo:r.toMult,roleFrom:r.fromRole,roleTo:r.toRole,directed:false,aggregation:false,composition:r.type==='comp'}))}]};
@@ -493,8 +522,8 @@ function xmiBody(elements,rels){
       for(const a of el.attributes)lines.push('      <ownedLiteral xmi:id="'+el.id+'_'+a.name+'" name="'+xmlEscape(a.name)+'"/>');
       lines.push('    </packagedElement>');continue;}
     lines.push('    <packagedElement xmi:type="uml:Class" xmi:id="'+el.id+'" name="'+xmlEscape(el.name)+'">');
-    for(const a of el.attributes){lines.push('      <ownedAttribute xmi:id="'+el.id+'_'+a.name+'" name="'+xmlEscape(a.name)+'" visibility="'+vis(a.visibility)+'"'+(a.type?' type="'+xmlEscape(a.type)+'"':'')+(a.optional?'>':'/>'));
-      if(a.optional){const b=el.id+'_'+a.name;lines.push('        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="'+b+'_l" value="0"/>');lines.push('        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="'+b+'_u" value="1"/>');lines.push('      </ownedAttribute>');}}
+    for(const a of el.attributes){lines.push('      <ownedAttribute xmi:id="'+el.id+'_'+a.name+'" name="'+xmlEscape(a.name)+'" visibility="'+vis(a.visibility)+'"'+(a.derived?' isDerived="true"':'')+(a.type?' type="'+xmlEscape(a.type)+'"':'')+((a.optional||a.many)?'>':'/>'));
+      if(a.optional||a.many){const b=el.id+'_'+a.name;lines.push('        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="'+b+'_l" value="0"/>');lines.push('        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="'+b+'_u" value="'+(a.many?'*':'1')+'"/>');lines.push('      </ownedAttribute>');}}
     lines.push('    </packagedElement>');
   }
   const upper=m=>m==='0..*'||m==='1..*'?'*':(m||'1').split('..').pop();
@@ -521,5 +550,5 @@ function exportXMI(){
   downloadFile('MeiAmi_class_diagram.xmi','application/xml',x);
 }
 
-document.addEventListener('DOMContentLoaded', render);
+document.addEventListener('DOMContentLoaded', function(){const tabs=document.getElementById('tabs');VIEWS.forEach(function(v,i){const b=document.createElement('button');b.className='tab'+(i===0?' on':'');b.dataset.v=v.id;b.textContent=v.title.split(':')[0];b.onclick=function(){setView(v.id);};tabs.appendChild(b);});render();});
 </script></body></html>

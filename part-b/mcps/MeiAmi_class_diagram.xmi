@@ -7,6 +7,7 @@
     <packagedElement xmi:type="uml:PrimitiveType" xmi:id="Time" name="Time"/>
     <packagedElement xmi:type="uml:PrimitiveType" xmi:id="DateTime" name="DateTime"/>
     <packagedElement xmi:type="uml:PrimitiveType" xmi:id="Decimal" name="Decimal"/>
+    <packagedElement xmi:type="uml:PrimitiveType" xmi:id="Boolean" name="Boolean"/>
     <packagedElement xmi:type="uml:Class" xmi:id="WorkOrder" name="WorkOrder">
       <ownedAttribute xmi:id="WorkOrder_workOrderNumber" name="workOrderNumber" visibility="public" type="String"/>
       <ownedAttribute xmi:id="WorkOrder_strainName" name="strainName" visibility="public" type="String"/>
@@ -15,6 +16,10 @@
         <lowerValue xmi:type="uml:LiteralInteger" xmi:id="WorkOrder_location_l" value="0"/>
         <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="WorkOrder_location_u" value="1"/>
       </ownedAttribute>
+      <ownedAttribute xmi:id="WorkOrder_status" name="status" visibility="public" type="WorkOrderStatus"/>
+      <ownedAttribute xmi:id="WorkOrder_currentStage" name="currentStage" visibility="public" isDerived="true" type="ProductionStage"/>
+      <ownedAttribute xmi:id="WorkOrder_totalDefects" name="totalDefects" visibility="public" isDerived="true" type="Integer"/>
+      <ownedAttribute xmi:id="WorkOrder_expectedQuantity" name="expectedQuantity" visibility="public" isDerived="true" type="Integer"/>
     </packagedElement>
     <packagedElement xmi:type="uml:Class" xmi:id="PlantType" name="PlantType">
       <ownedAttribute xmi:id="PlantType_name" name="name" visibility="public" type="String"/>
@@ -59,6 +64,10 @@
       </ownedAttribute>
       <ownedAttribute xmi:id="ReportVersion_goodQuantity" name="goodQuantity" visibility="public" type="Integer"/>
       <ownedAttribute xmi:id="ReportVersion_defectQuantity" name="defectQuantity" visibility="public" type="Integer"/>
+      <ownedAttribute xmi:id="ReportVersion_changedFields" name="changedFields" visibility="public" isDerived="true" type="String">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="ReportVersion_changedFields_l" value="0"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="ReportVersion_changedFields_u" value="*"/>
+      </ownedAttribute>
     </packagedElement>
     <packagedElement xmi:type="uml:Class" xmi:id="ImportFile" name="ImportFile">
       <ownedAttribute xmi:id="ImportFile_fileName" name="fileName" visibility="public" type="String"/>
@@ -71,6 +80,8 @@
         <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="ImportFile_errorDetails_u" value="1"/>
       </ownedAttribute>
       <ownedAttribute xmi:id="ImportFile_status" name="status" visibility="public" type="ImportStatus"/>
+      <ownedAttribute xmi:id="ImportFile_reportsFrom" name="reportsFrom" visibility="public" isDerived="true" type="Date"/>
+      <ownedAttribute xmi:id="ImportFile_reportsTo" name="reportsTo" visibility="public" isDerived="true" type="Date"/>
     </packagedElement>
     <packagedElement xmi:type="uml:Class" xmi:id="Threshold" name="Threshold">
       <ownedAttribute xmi:id="Threshold_checkType" name="checkType" visibility="public" type="CheckType"/>
@@ -107,12 +118,17 @@
         <lowerValue xmi:type="uml:LiteralInteger" xmi:id="Exception_closedAt_l" value="0"/>
         <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="Exception_closedAt_u" value="1"/>
       </ownedAttribute>
+      <ownedAttribute xmi:id="Exception_handlingTime" name="handlingTime" visibility="public" isDerived="true" type="Integer">
+        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="Exception_handlingTime_l" value="0"/>
+        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="Exception_handlingTime_u" value="1"/>
+      </ownedAttribute>
     </packagedElement>
     <packagedElement xmi:type="uml:Class" xmi:id="User" name="User">
       <ownedAttribute xmi:id="User_fullName" name="fullName" visibility="public" type="String"/>
       <ownedAttribute xmi:id="User_username" name="username" visibility="public" type="String"/>
       <ownedAttribute xmi:id="User_password" name="password" visibility="public" type="String"/>
       <ownedAttribute xmi:id="User_role" name="role" visibility="public" type="UserRole"/>
+      <ownedAttribute xmi:id="User_isSystemAdmin" name="isSystemAdmin" visibility="public" type="Boolean"/>
       <ownedAttribute xmi:id="User_email" name="email" visibility="public" type="String"/>
       <ownedAttribute xmi:id="User_status" name="status" visibility="public" type="ActiveStatus"/>
     </packagedElement>
@@ -120,6 +136,7 @@
       <ownedLiteral xmi:id="CheckType_QuantityGap" name="QuantityGap"/>
       <ownedLiteral xmi:id="CheckType_StageSkip" name="StageSkip"/>
       <ownedLiteral xmi:id="CheckType_MaxDuration" name="MaxDuration"/>
+      <ownedLiteral xmi:id="CheckType_MinDuration" name="MinDuration"/>
     </packagedElement>
     <packagedElement xmi:type="uml:Enumeration" xmi:id="ExceptionStatus" name="ExceptionStatus">
       <ownedLiteral xmi:id="ExceptionStatus_Open" name="Open"/>
@@ -138,7 +155,6 @@
       <ownedLiteral xmi:id="UserRole_CEO" name="CEO"/>
       <ownedLiteral xmi:id="UserRole_OperationsManager" name="OperationsManager"/>
       <ownedLiteral xmi:id="UserRole_PlanningController" name="PlanningController"/>
-      <ownedLiteral xmi:id="UserRole_SystemAdmin" name="SystemAdmin"/>
     </packagedElement>
     <packagedElement xmi:type="uml:Enumeration" xmi:id="ProductionStage" name="ProductionStage">
       <ownedLiteral xmi:id="ProductionStage_Cutting" name="Cutting"/>
@@ -146,6 +162,10 @@
       <ownedLiteral xmi:id="ProductionStage_Planting" name="Planting"/>
       <ownedLiteral xmi:id="ProductionStage_Spacing" name="Spacing"/>
       <ownedLiteral xmi:id="ProductionStage_ReadyForSale" name="ReadyForSale"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Enumeration" xmi:id="WorkOrderStatus" name="WorkOrderStatus">
+      <ownedLiteral xmi:id="WorkOrderStatus_Open" name="Open"/>
+      <ownedLiteral xmi:id="WorkOrderStatus_Closed" name="Closed"/>
     </packagedElement>
     <packagedElement xmi:type="uml:Association" xmi:id="rel1" memberEnd="rel1_e1 rel1_e2">
       <ownedEnd xmi:type="uml:Property" xmi:id="rel1_e1" association="rel1" type="ProductionReport">
