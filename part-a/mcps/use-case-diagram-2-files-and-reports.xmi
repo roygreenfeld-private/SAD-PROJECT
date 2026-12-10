@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.1"
+  xmlns:xmi="http://www.omg.org/XMI"
+  xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML">
+  <uml:Model xmi:id="model_1" name="תרשים 2: תיקים, מעקב ודוחות">
+    <packagedElement xmi:type="uml:Actor" xmi:id="a_tpi" name="אחראי תפ&quot;י"/>
+    <packagedElement xmi:type="uml:Actor" xmi:id="a_mgr" name="מנהל תפעול וייצור"/>
+    <packagedElement xmi:type="uml:Actor" xmi:id="a_ceo" name="מנכ&quot;ל"/>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="uc6" name="צפייה בתיק פק&quot;ע">
+      <precondition xmi:type="uml:Constraint" xmi:id="uc6-pre-1" name="pre-1">
+        <specification xmi:type="uml:OpaqueExpression" xmi:id="uc6-pre-1-s"><body>המשתמש מחובר למערכת בהרשאת אחד מהשחקנים של התרחיש (NFR-1, NFR-2).</body></specification>
+      </precondition>
+      <postcondition xmi:type="uml:Constraint" xmi:id="uc6-post-1" name="post-1">
+        <specification xmi:type="uml:OpaqueExpression" xmi:id="uc6-post-1-s"><body>מוצג תיק הפק&quot;ע: פרטים, דיווחים וחריגות.</body></specification>
+      </postcondition>
+      <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="uc6-flow" name="Flow of Events">
+        <body>מסלול מרכזי:
+  1. אחראי תפ&quot;י: מזין מספר פק&quot;ע
+  2. המערכת: מאתרת את הפק&quot;ע
+    2a. אם לא נמצאה פק&quot;ע במספר שהוזן:
+      2a1. המערכת מציגה &quot;לא נמצאה פק&quot;ע&quot;
+      ↩ חזרה לשלב 1
+  3. המערכת: מציגה את פרטי הפק&quot;ע: סוג צמח, זן, כמות מתוכננת, שלב נוכחי וסטטוס
+  4. המערכת: מציגה את כל הדיווחים של הפק&quot;ע לפי סדר השלבים והתאריכים, ומסמנת דיווחים שתוקנו עם מספר הגרסאות של כל אחד
+  5. המערכת: מציגה את כל החריגות של הפק&quot;ע ואת הסטטוס של כל אחת</body>
+      </ownedBehavior>
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="uc8" name="צפייה בתיק עובד">
+      <precondition xmi:type="uml:Constraint" xmi:id="uc8-pre-1" name="pre-1">
+        <specification xmi:type="uml:OpaqueExpression" xmi:id="uc8-pre-1-s"><body>המשתמש מחובר למערכת בהרשאת אחד מהשחקנים של התרחיש (NFR-1, NFR-2).</body></specification>
+      </precondition>
+      <postcondition xmi:type="uml:Constraint" xmi:id="uc8-post-1" name="post-1">
+        <specification xmi:type="uml:OpaqueExpression" xmi:id="uc8-post-1-s"><body>מוצג תיק העובד לטווח שנבחר.</body></specification>
+      </postcondition>
+      <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="uc8-flow" name="Flow of Events">
+        <body>מסלול מרכזי:
+  1. מנהל תפעול וייצור: מזין שם עובד או מזהה מכשיר
+  2. המערכת: מציגה את העובדים התואמים; עובד שלא שויך לו שם מוצג לפי מזהה המכשיר
+    2a. אם לא נמצא עובד:
+      2a1. המערכת מציגה &quot;לא נמצא עובד&quot;
+      ↩ חזרה לשלב 1
+  3. מנהל תפעול וייצור: בוחר עובד וטווח תאריכים
+  4. המערכת: מציגה לעובד את מספר הדיווחים, החריגות והתיקונים בטווח
+    4a. אם לעובד אין דיווחים בטווח:
+      4a1. המערכת מציגה שאין דיווחים בטווח ומציעה לבחור טווח אחר
+      ↩ חזרה לשלב 3
+  5. המערכת: מציגה את החריגות של העובד לפי סוג בדיקה</body>
+      </ownedBehavior>
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="uc9" name="צפייה בחריגות פתוחות לפי ותק">
+      <precondition xmi:type="uml:Constraint" xmi:id="uc9-pre-1" name="pre-1">
+        <specification xmi:type="uml:OpaqueExpression" xmi:id="uc9-pre-1-s"><body>המשתמש מחובר למערכת בהרשאת אחד מהשחקנים של התרחיש (NFR-1, NFR-2).</body></specification>
+      </precondition>
+      <postcondition xmi:type="uml:Constraint" xmi:id="uc9-post-1" name="post-1">
+        <specification xmi:type="uml:OpaqueExpression" xmi:id="uc9-post-1-s"><body>מוצגות החריגות הפתוחות לפי ותק, וזמן הטיפול הממוצע ב-30 הימים האחרונים.</body></specification>
+      </postcondition>
+      <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="uc9-flow" name="Flow of Events">
+        <body>מסלול מרכזי:
+  1. אחראי תפ&quot;י: פותח את &quot;חריגות פתוחות לפי ותק&quot;
+  2. המערכת: מציגה את החריגות הפתוחות ממוינות לפי מספר הימים מאז הזיהוי, ולכל אחת את מספר הימים, הפק&quot;ע וסוג הבדיקה
+    2a. אם אין חריגות פתוחות:
+      2a1. המערכת מציגה &quot;אין חריגות פתוחות&quot;
+      ⛔ סיום ללא הצלחה: אין חריגות להציג.
+  3. המערכת: מציגה את זמן הטיפול הממוצע של החריגות שנסגרו ב-30 הימים האחרונים
+  4. חזור כל עוד אחראי התפ&quot;י רוצה לסנן:
+    4.1. אחראי תפ&quot;י: מזין מספר ימים מינימלי
+      4.1a. אם הערך אינו מספר שלם חיובי:
+        4.1a1. המערכת מסמנת את השדה (NFR-8)
+        ↩ חזרה לשלב 4.1
+    4.2. המערכת: מציגה רק חריגות שפתוחות יותר ממספר הימים שהוזן</body>
+      </ownedBehavior>
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="uc11" name="הפקת דוח מגמות לפי גידול">
+      <precondition xmi:type="uml:Constraint" xmi:id="uc11-pre-1" name="pre-1">
+        <specification xmi:type="uml:OpaqueExpression" xmi:id="uc11-pre-1-s"><body>המשתמש מחובר למערכת בהרשאת אחד מהשחקנים של התרחיש (NFR-1, NFR-2).</body></specification>
+      </precondition>
+      <precondition xmi:type="uml:Constraint" xmi:id="uc11-pre-2" name="pre-2">
+        <specification xmi:type="uml:OpaqueExpression" xmi:id="uc11-pre-2-s"><body>בסנריו הייצוא: הדוח הופק בסנריו 1.</body></specification>
+      </precondition>
+      <postcondition xmi:type="uml:Constraint" xmi:id="uc11-post-1" name="post-1">
+        <specification xmi:type="uml:OpaqueExpression" xmi:id="uc11-post-1-s"><body>הדוח מוצג לתקופה שנבחרה.</body></specification>
+      </postcondition>
+      <postcondition xmi:type="uml:Constraint" xmi:id="uc11-post-2" name="post-2">
+        <specification xmi:type="uml:OpaqueExpression" xmi:id="uc11-post-2-s"><body>בסנריו הייצוא: נשמר קובץ Excel של הדוח.</body></specification>
+      </postcondition>
+      <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="uc11-flow" name="Flow of Events">
+        <body>סנריו 1: הפקת הדוח:
+  1. מנהל תפעול וייצור: בוחר &quot;דוח לפי סוג גידול&quot; ותקופה
+  2. המערכת: שולפת את הדיווחים והחריגות של התקופה
+    2a. אם אין דיווחים בתקופה שנבחרה:
+      2a1. המערכת מציגה הודעה במקום דוח
+      ↩ חזרה לשלב 1
+  3. המערכת: מציגה לכל סוג צמח את מספר הדיווחים, מספר החריגות ואחוז החריגות
+  4. המערכת: מציגה לכל סוג צמח השוואה לתקופה הקודמת באותו אורך
+  5. המערכת: מציגה לכל סוג צמח את החריגות לפי סוג בדיקה
+סנריו 2: ייצוא ל-Excel (FR-12.4, עדיפות Could):
+  1. מנהל תפעול וייצור: לוחץ &quot;ייצוא ל-Excel&quot; בדוח שהופק
+  2. המערכת: מבקשת מיקום ושם לקובץ
+  3. מנהל תפעול וייצור: בוחר מיקום ושם
+  4. המערכת: שומרת את הדוח כקובץ Excel ומציגה אישור
+    4a. אם השמירה נכשלה (למשל קובץ באותו שם פתוח):
+      4a1. המערכת מציגה שהקובץ לא נשמר ואת הסיבה
+      ↩ חזרה לשלב 3</body>
+      </ownedBehavior>
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="uc12" name="הפקת דוח מגמות לפי פעולה ושלב">
+      <precondition xmi:type="uml:Constraint" xmi:id="uc12-pre-1" name="pre-1">
+        <specification xmi:type="uml:OpaqueExpression" xmi:id="uc12-pre-1-s"><body>המשתמש מחובר למערכת בהרשאת אחד מהשחקנים של התרחיש (NFR-1, NFR-2).</body></specification>
+      </precondition>
+      <postcondition xmi:type="uml:Constraint" xmi:id="uc12-post-1" name="post-1">
+        <specification xmi:type="uml:OpaqueExpression" xmi:id="uc12-post-1-s"><body>הדוח מוצג לתקופה שנבחרה.</body></specification>
+      </postcondition>
+      <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="uc12-flow" name="Flow of Events">
+        <body>מסלול מרכזי:
+  1. מנהל תפעול וייצור: בוחר &quot;דוח לפי פעולה ושלב&quot; ותקופה
+  2. המערכת: שולפת את הדיווחים, הגרסאות והחריגות של התקופה
+    2a. אם אין דיווחים בתקופה שנבחרה:
+      2a1. המערכת מציגה הודעה במקום דוח
+      ↩ חזרה לשלב 1
+  3. המערכת: מציגה לכל שלב את מספר החריגות, אחוז החריגות ואחוז הדיווחים שתוקנו
+  4. המערכת: מציגה לכל פעולה את המשך הממוצע
+  5. המערכת: מציגה את זמן הטיפול הממוצע בחריגות שנסגרו בתקופה
+  6. המערכת: מציגה השוואה לתקופה הקודמת באותו אורך</body>
+      </ownedBehavior>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="as_a_tpi_uc6">
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_a_tpi_uc6-e1" association="as_a_tpi_uc6" type="a_tpi"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_a_tpi_uc6-e2" association="as_a_tpi_uc6" type="uc6"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="as_a_mgr_uc6">
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_a_mgr_uc6-e1" association="as_a_mgr_uc6" type="a_mgr"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_a_mgr_uc6-e2" association="as_a_mgr_uc6" type="uc6"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="as_a_mgr_uc8">
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_a_mgr_uc8-e1" association="as_a_mgr_uc8" type="a_mgr"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_a_mgr_uc8-e2" association="as_a_mgr_uc8" type="uc8"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="as_a_ceo_uc8">
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_a_ceo_uc8-e1" association="as_a_ceo_uc8" type="a_ceo"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_a_ceo_uc8-e2" association="as_a_ceo_uc8" type="uc8"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="as_a_tpi_uc9">
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_a_tpi_uc9-e1" association="as_a_tpi_uc9" type="a_tpi"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_a_tpi_uc9-e2" association="as_a_tpi_uc9" type="uc9"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="as_a_mgr_uc9">
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_a_mgr_uc9-e1" association="as_a_mgr_uc9" type="a_mgr"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_a_mgr_uc9-e2" association="as_a_mgr_uc9" type="uc9"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="as_a_mgr_uc11">
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_a_mgr_uc11-e1" association="as_a_mgr_uc11" type="a_mgr"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_a_mgr_uc11-e2" association="as_a_mgr_uc11" type="uc11"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="as_a_ceo_uc11">
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_a_ceo_uc11-e1" association="as_a_ceo_uc11" type="a_ceo"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_a_ceo_uc11-e2" association="as_a_ceo_uc11" type="uc11"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="as_a_mgr_uc12">
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_a_mgr_uc12-e1" association="as_a_mgr_uc12" type="a_mgr"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_a_mgr_uc12-e2" association="as_a_mgr_uc12" type="uc12"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="as_a_ceo_uc12">
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_a_ceo_uc12-e1" association="as_a_ceo_uc12" type="a_ceo"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_a_ceo_uc12-e2" association="as_a_ceo_uc12" type="uc12"/>
+    </packagedElement>
+  </uml:Model>
+</xmi:XMI>

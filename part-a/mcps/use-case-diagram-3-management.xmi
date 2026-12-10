@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.1"
+  xmlns:xmi="http://www.omg.org/XMI"
+  xmlns:uml="http://www.eclipse.org/uml2/5.0.0/UML">
+  <uml:Model xmi:id="model_1" name="תרשים 3: תרחישי ניהול">
+    <packagedElement xmi:type="uml:Actor" xmi:id="a_tpi" name="אחראי תפ&quot;י"/>
+    <packagedElement xmi:type="uml:Actor" xmi:id="a_admin" name="מנהל מערכת"/>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="uc13" name="ניהול ספי חריגה">
+      <precondition xmi:type="uml:Constraint" xmi:id="uc13-pre-1" name="pre-1">
+        <specification xmi:type="uml:OpaqueExpression" xmi:id="uc13-pre-1-s"><body>המשתמש מחובר למערכת בהרשאת אחראי תפ&quot;י (NFR-1, NFR-2).</body></specification>
+      </precondition>
+      <postcondition xmi:type="uml:Constraint" xmi:id="uc13-post-1" name="post-1">
+        <specification xmi:type="uml:OpaqueExpression" xmi:id="uc13-post-1-s"><body>רשומת הסף נוצרה, הוצגה, עודכנה או נמחקה. שינוי חל מהבדיקה הבאה, וחריגות שכבר נוצרו לא השתנו (BR-5).</body></specification>
+      </postcondition>
+      <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="uc13-flow" name="Flow of Events">
+        <body>סנריו 1: הוספה:
+  1. אחראי תפ&quot;י: בוחר &quot;סף חדש&quot;
+  2. אחראי תפ&quot;י: מזין סוג בדיקה, סוג צמח (רשות), שלב (רשות), ערך והערה
+  3. המערכת: בודקת שהוזן ערך לסף של פער כמות או משך מרבי, ושאין סף פעיל לאותו צירוף של סוג בדיקה, סוג צמח ושלב
+    3a. אם חסר ערך:
+      3a1. המערכת מסמנת את שדה הערך כחובה (NFR-8)
+      ↩ חזרה לשלב 2
+    3b. אם כבר קיים סף פעיל לאותו צירוף:
+      3b1. המערכת מציגה את הסף הקיים ומציעה לעדכן אותו
+      ↩ חזרה לשלב 2
+  4. המערכת: שומרת את הסף בסטטוס &quot;פעיל&quot;, בתוקף מהבדיקה הבאה, עם המשתמש שעדכן
+סנריו 2: צפייה:
+  1. אחראי תפ&quot;י: פותח את רשימת הספים
+  2. המערכת: מציגה את הספים עם הסטטוס ומספר החריגות שכל סף יצר ב-30 הימים האחרונים
+    2a. אם לא הוגדרו ספים:
+      2a1. המערכת מציגה רשימה ריקה ומציעה להוסיף סף
+      ⛔ סיום ללא הצלחה: לא מוצג סף.
+סנריו 3: עדכון:
+  1. אחראי תפ&quot;י: בוחר סף ו&quot;עדכון&quot;
+  2. לפי סוג העדכון:
+    2.1 [שינוי ערך]
+      2.1.1. אחראי תפ&quot;י: מזין ערך חדש
+        2.1.1a. אם הערך אינו מספרי או אינו חיובי:
+          2.1.1a1. המערכת מסמנת את השדה (NFR-8)
+          ↩ חזרה לשלב 2.1.1
+    2.2 [העברה ל&quot;לא-פעיל&quot;]
+      2.2.1. אחראי תפ&quot;י: בוחר &quot;לא-פעיל&quot;
+  3. המערכת: מבקשת אישור לפני השינוי (NFR-9)
+  4. אחראי תפ&quot;י: מאשר
+    4a. אם אחראי התפ&quot;י אינו מאשר:
+      ⛔ סיום ללא הצלחה: הסף לא השתנה.
+  5. המערכת: שומרת; השינוי חל מהבדיקה הבאה, וחריגות שכבר נוצרו לא משתנות (BR-5)
+סנריו 4: מחיקה (FR-14.4.1, עדיפות Could):
+  1. אחראי תפ&quot;י: בוחר סף ו&quot;מחיקה לצמיתות&quot;
+  2. המערכת: בודקת שהסף לא יצר אף חריגה
+    2a. אם הסף יצר חריגות:
+      2a1. המערכת מציעה להעביר אותו ל&quot;לא-פעיל&quot; במקום למחוק
+      ⛔ סיום ללא הצלחה: הסף לא נמחק.
+  3. המערכת: מבקשת אישור
+  4. אחראי תפ&quot;י: מאשר
+  5. המערכת: מוחקת את הסף</body>
+      </ownedBehavior>
+    </packagedElement>
+    <packagedElement xmi:type="uml:UseCase" xmi:id="uc14" name="ניהול משתמשים">
+      <precondition xmi:type="uml:Constraint" xmi:id="uc14-pre-1" name="pre-1">
+        <specification xmi:type="uml:OpaqueExpression" xmi:id="uc14-pre-1-s"><body>המשתמש מחובר למערכת ומסומן &quot;מנהל מערכת&quot; (BR-9, NFR-1).</body></specification>
+      </precondition>
+      <postcondition xmi:type="uml:Constraint" xmi:id="uc14-post-1" name="post-1">
+        <specification xmi:type="uml:OpaqueExpression" xmi:id="uc14-post-1-s"><body>רשומת המשתמש נוצרה, הוצגה, עודכנה או נמחקה. שינוי הרשאות חל מהכניסה הבאה של המשתמש.</body></specification>
+      </postcondition>
+      <ownedBehavior xmi:type="uml:OpaqueBehavior" xmi:id="uc14-flow" name="Flow of Events">
+        <body>סנריו 1: הוספה:
+  1. מנהל מערכת: בוחר &quot;משתמש חדש&quot;
+  2. מנהל מערכת: מזין שם מלא, שם משתמש, סיסמה ראשונית, תפקיד, דוא&quot;ל, והאם המשתמש &quot;מנהל מערכת&quot;
+  3. המערכת: בודקת ששדות החובה מלאים, שהסיסמה בת 8 תווים לפחות, ושאין משתמש עם אותו שם משתמש או דוא&quot;ל
+    3a. אם שדה חסר או שגוי, או ששם המשתמש או הדוא&quot;ל כבר קיימים:
+      3a1. המערכת מסמנת את השדה ומציינת מה לא תקין (NFR-8)
+      ↩ חזרה לשלב 2
+  4. המערכת: שומרת את המשתמש בסטטוס &quot;פעיל&quot;, והסיסמה נשמרת מוצפנת (NFR-5)
+סנריו 2: צפייה:
+  1. מנהל מערכת: פותח את רשימת המשתמשים
+  2. המערכת: מציגה את המשתמשים לפי תפקיד וסטטוס
+  3. מנהל מערכת: בוחר משתמש
+  4. המערכת: מציגה את פרטי המשתמש, בלי הסיסמה
+סנריו 3: עדכון:
+  1. מנהל מערכת: בוחר משתמש ו&quot;עדכון&quot;
+  2. לפי סוג העדכון:
+    2.1 [תפקיד או סימון &quot;מנהל מערכת&quot;]
+      2.1.1. מנהל מערכת: בוחר תפקיד חדש, או מסמן או מסיר &quot;מנהל מערכת&quot;
+      2.1.2. המערכת: שומרת; ההרשאות החדשות יחולו מהכניסה הבאה
+    2.2 [העברה ל&quot;לא-פעיל&quot;]
+      2.2.1. מנהל מערכת: בוחר &quot;לא-פעיל&quot;
+      2.2.2. המערכת: מבקשת אישור (NFR-9)
+      2.2.3. מנהל מערכת: מאשר
+        2.2.3a. אם מנהל המערכת אינו מאשר:
+          ⛔ סיום ללא הצלחה: המשתמש נשאר פעיל.
+      2.2.4. המערכת: חוסמת את כניסת המשתמש, והפעולות שביצע נשמרות
+  3. המערכת: מציגה אישור
+סנריו 4: מחיקה (FR-15.4.1, עדיפות Could):
+  1. מנהל מערכת: בוחר משתמש ו&quot;מחיקה לצמיתות&quot;
+  2. המערכת: בודקת שהמשתמש לא ביצע אף פעולה במערכת
+    2a. אם המשתמש כבר ביצע פעולות:
+      2a1. המערכת מציעה להעביר אותו ל&quot;לא-פעיל&quot; במקום למחוק
+      ⛔ סיום ללא הצלחה: המשתמש לא נמחק.
+  3. המערכת: מבקשת אישור
+  4. מנהל מערכת: מאשר
+  5. המערכת: מוחקת את המשתמש</body>
+      </ownedBehavior>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="as_a_tpi_uc13">
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_a_tpi_uc13-e1" association="as_a_tpi_uc13" type="a_tpi"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_a_tpi_uc13-e2" association="as_a_tpi_uc13" type="uc13"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="as_a_admin_uc14">
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_a_admin_uc14-e1" association="as_a_admin_uc14" type="a_admin"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="as_a_admin_uc14-e2" association="as_a_admin_uc14" type="uc14"/>
+    </packagedElement>
+  </uml:Model>
+</xmi:XMI>
