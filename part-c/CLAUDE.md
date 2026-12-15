@@ -289,6 +289,10 @@ A course decision, not up for discussion: an action that is due by time (reminde
 
 The project database is `mey_ami_mashtela` on Azure SQL (`Sad-group15-sql.database.windows.net`). The `mssql` MCP connects directly to it, so no `USE` statement is needed at the start of a batch. Azure SQL does not support `USE`; do not add it to queries or to `scripts/*.sql`. If a first connection fails with error 40613 ("database not currently available"), the database was paused: retry once. Credentials are never written here (see "Git").
 
+**Stored procedures** (`scripts/stored_procedures.sql`, 38 procedures, executed on the database): `sp_<entity>_create / _update / _delete / _get_all / _get_by_id`, parameters named like the columns, CRUD only. By NFR-3 an entity has only the procedures it needs: `create`, `get_all` and `get_by_id` for every table; `update` only for `Users`, `Thresholds`, `Workers`, `WorkOrders`, `ProductionReports`, `ExceptionRecords`; `delete` only for `Users` (FR-15.4.1) and `Thresholds` (FR-14.4.1). The entity classes expose no `updateXYZ()` or `deleteXYZ()` where there is no procedure. `CREATE PROCEDURE` must be the first statement of a batch, so the file is run one procedure per batch (`GO` is not T-SQL).
+
+**Team of four on one shared database:** every schema change goes into `scripts/*.sql` in the same commit, and one person runs it and tells the others. IDs are `max + 1` in memory, so two people adding rows at once get a duplicate key: use `--test` (rolled back) for experiments, and load demo data once with `--seed`.
+
 ## Settled: dictionary vs. class diagram (decided 2026-12-15, logged in `docs/changesFromPartBToPartC.md`)
 
 The nine gaps of `docs/design/class-diagram.md` §7 are decided; `scripts/create_database.sql` implements them. Columns are `snake_case`, tables plural PascalCase, PKs `<entity>_id`.
